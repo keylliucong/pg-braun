@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>档位配置阶梯 v1 · 博朗修容器具箱内清单研究</title>
+<style>
+:root{
+  --ink:#16202b; --ink2:#43525f; --ink3:#6d7d8a; --line:#e3e8ed; --wash:#f6f8fa;
+  --brand:#0b3d4f; --teal:#1f7a6e; --teal-2:#2a9d8f; --sand:#9a6b2e; --sand-bg:#fbf1e2;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:17px;line-height:1.7;font-feature-settings:"kern" 1;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px 72px}
+a{color:inherit}
+.status{display:flex;flex-wrap:wrap;align-items:baseline;font-size:13px;color:var(--ink3);
+  border-bottom:1px solid var(--line);padding:15px 0;letter-spacing:.01em}
+.status span+span::before{content:"·";margin:0 10px;color:#c2ccd4}
+.hero{padding:46px 0 0}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--ink3)}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.16;margin:14px 0 14px;font-weight:600;letter-spacing:-.012em}
+.lede{font-size:17px;color:var(--ink2);max-width:64ch;margin:0}
+.nav{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--ink3)}
+.nav a{text-decoration:none;color:var(--ink2);border-bottom:1px solid #d8e0e6;padding-bottom:1px}
+.nav a b{color:var(--teal);font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}
+section{margin-top:62px;padding-top:26px;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:16px;align-items:baseline;margin:0 0 12px}
+.sec-num{font-size:13px;color:var(--teal);letter-spacing:.06em;font-variant-numeric:tabular-nums;flex:none;padding-top:4px}
+h2{font-size:clamp(21px,2.4vw,26px);line-height:1.36;margin:0;font-weight:600;letter-spacing:-.004em}
+.lead{color:var(--ink2);margin:0 0 24px;max-width:68ch}
+.src{display:block;margin-top:12px;font-size:13px;color:var(--ink3);line-height:1.55}
+.conclusion{padding-left:1.7em;text-indent:-1.7em;margin:0 0 20px;max-width:70ch}
+.cnum{color:var(--teal);font-weight:600;margin-right:.5em;font-variant-numeric:tabular-nums}
+.mbr{display:none}
+.note{font-size:13px;line-height:1.65;color:var(--ink3);margin:16px 0 0;max-width:76ch}
+.note b{color:var(--ink2);font-weight:600}
+/* five lists */
+.lgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:6px}
+.lcard{border:1px solid var(--line);border-radius:3px;padding:14px 14px 10px;background:#fff;display:flex;flex-direction:column}
+.lcard header{border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:9px}
+.lmodel{font-size:15px;font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.lmeta{font-size:12px;color:var(--ink2);margin-top:2px}
+.lmeta b{font-weight:600;color:var(--ink)}
+.lday{font-size:12px;color:var(--ink3);margin-top:1px;font-variant-numeric:tabular-nums}
+.lcard ol{margin:0;padding:0 0 0 1.55em;font-size:13px;line-height:1.55;flex:1}
+.lcard li{margin:0 0 4px;padding-left:2px}
+.lcard li::marker{color:#a9b6c0;font-size:11px}
+.lcard footer{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+/* detail + legend */
+details.dx{margin-top:4px;border:1px solid var(--line);border-radius:3px;background:#fff}
+details.dx>summary{list-style:none;cursor:pointer;padding:16px 18px 16px 46px;position:relative;font-size:17px;font-weight:600;letter-spacing:-.005em}
+details.dx>summary::-webkit-details-marker{display:none}
+details.dx>summary::before{content:"+";position:absolute;left:18px;top:50%;transform:translateY(-50%);width:18px;height:18px;
+  line-height:16px;text-align:center;border:1px solid #9fb0bc;border-radius:2px;color:#5d7180;font-size:13px;font-weight:400}
+details.dx[open]>summary::before{content:"−"}
+details.dx[open]>summary{border-bottom:1px solid var(--line)}
+.dbody{padding:18px 18px 22px}
+details.fold{border:1px solid var(--line);border-radius:3px;margin:0 0 14px;background:#fff}
+details.fold>summary{list-style:none;cursor:pointer;padding:14px 18px 14px 46px;position:relative;font-size:16px;font-weight:600;letter-spacing:-.004em}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"+";position:absolute;left:18px;top:50%;transform:translateY(-50%);width:18px;height:18px;
+  line-height:16px;text-align:center;border:1px solid #9fb0bc;border-radius:2px;color:#5d7180;font-size:13px;font-weight:400}
+details.fold[open]>summary::before{content:"−"}
+details.fold[open]>summary{border-bottom:1px solid var(--line)}
+details.fold .fbody{padding:16px 18px 18px}
+details.fold .quote{margin:0}
+details.fold .src{margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--ink2);margin:0 0 18px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px;border:1px solid #dfe6eb}
+.lg-p3{background:#0b3d4f;border-color:#0b3d4f}
+.lg-p2{background:#7fc5bc;border-color:#7fc5bc}
+.lg-p1{background:#dcefec;border-color:#cbe5e1}
+.lg-n{background:#f1f3f5}
+.lg-s{background:repeating-linear-gradient(45deg,#f5f7f9 0 4px,#e9eef2 4px 5px)}
+.lg-u{background:repeating-linear-gradient(135deg,#fdf8ef 0 5px,#f7ecd8 5px 6px)}
+.lg-x{background:linear-gradient(to top right,transparent calc(50% - .8px),#b9c6d0 calc(50% - .8px),#b9c6d0 calc(50% + .8px),transparent calc(50% + .8px))}
+/* matrix table */
+.mx-wrap{overflow-x:auto}
+table.mx{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px}
+table.mx thead th{background:#fff;border-bottom:1px solid var(--line);padding:6px 4px;font-weight:600;color:var(--ink2)}
+table.mx thead tr.h1 th{border-bottom:1px solid #eef2f5}
+table.mx th.fam{text-align:center;font-size:12px;letter-spacing:.06em;color:var(--brand);border-left:1px solid var(--line)}
+table.mx th.fam i{display:block;font-style:normal;font-size:10.5px;color:var(--ink3);font-weight:400;letter-spacing:0}
+table.mx th.tier i{display:block;font-style:normal;font-size:10px;line-height:1.4;color:var(--ink3);font-weight:400;letter-spacing:0}
+table.mx th.tier i.cn{font-size:11px;color:var(--ink);font-weight:600}
+table.mx th.corner{text-align:left;font-size:12px;color:var(--ink3);font-weight:400;padding-left:8px;width:230px}
+table.mx th.corner small{display:block;font-size:10.5px;color:#9aa7b1;font-weight:400;margin-top:2px}
+table.mx th.tier{text-align:center;width:46px;font-variant-numeric:tabular-nums;border-left:1px solid #f0f3f6}
+table.mx th.tier b{font-size:12.5px;letter-spacing:.03em}
+table.mx tbody th.rh{padding:0 6px 0 8px;text-align:left;font-weight:400;border-bottom:1px solid #f0f3f6;height:26px;white-space:nowrap;overflow:hidden}
+table.mx tbody th.rh code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink3);margin-right:7px}
+table.mx tbody th.rh .nm{font-size:12px;color:var(--ink);display:inline-block;max-width:150px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+table.mx td.c{border-bottom:1px solid #f0f3f6;border-left:1px solid #f7f9fb;height:26px;text-align:center;
+  font-size:13px;font-variant-numeric:tabular-nums;padding:0}
+table.mx tr.grp th{background:#f8fafb;border-bottom:1px solid #eaf0f4;padding:5px 10px;text-align:left;
+  font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.04em}
+table.mx tr.grp th i{font-style:normal;font-weight:400;color:var(--ink3);margin-left:8px;letter-spacing:0}
+table.mx tbody tr:hover td.c{outline:1px solid #cfdde6;outline-offset:-1px}
+.p3{background:#0b3d4f;color:#fff;font-weight:600}
+.p2{background:#7fc5bc;color:#0b2b33;font-weight:600}
+.p1{background:#dcefec;color:#17454a}
+.b-n{background:#f1f3f5;color:#a7b2bc}
+.b-s{background:repeating-linear-gradient(45deg,#f5f7f9 0 4px,#e9eef2 4px 5px);color:#7b8894;font-size:12px}
+.b-u{background:repeating-linear-gradient(135deg,#fdf8ef 0 5px,#f7ecd8 5px 6px);color:#b0894a;font-size:12px}
+.b-x{background:linear-gradient(to top right,transparent calc(50% - .8px),#b9c6d0 calc(50% - .8px),#b9c6d0 calc(50% + .8px),transparent calc(50% + .8px));color:#8a9aa8;font-size:12px}
+table.mx td.fs,table.mx th.fs{border-left:1px solid #dfe6eb}
+/* matrix cards */
+.mx-cards{display:none}
+.tcard{border:1px solid var(--line);border-radius:3px;margin:0 0 10px}
+.tcard header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;background:var(--wash);padding:8px 12px;border-bottom:1px solid var(--line)}
+.tcard header b{font-size:15px;letter-spacing:.03em}
+.tcard header .hmeta{display:flex;flex-wrap:wrap;gap:1px 12px;font-size:11.5px;color:var(--ink3)}
+.tcard header .hmeta i{font-style:normal;white-space:nowrap}
+.tcard header .hmeta b{font-size:12px;color:var(--ink);font-weight:600}
+.tcard .lhead{display:flex;justify-content:space-between;gap:8px;padding:5px 12px 3px;font-size:10.5px;color:#8a97a2;letter-spacing:.02em}
+.tcard ul{list-style:none;margin:0;padding:2px 12px 6px}
+.tcard li{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-size:13px;border-bottom:1px dotted #eef2f5}
+.tcard li:last-child{border-bottom:0}
+.tcard code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink3);flex:none}
+.tcard .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.tcard .cnt{font-variant-numeric:tabular-nums;font-weight:600;color:var(--teal);flex:none}
+.tcard .cnt em{font-style:normal;font-weight:400;color:var(--ink3);font-size:11px}
+.tcard .chips{display:flex;flex-wrap:wrap;gap:4px 12px;padding:8px 12px 10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink2)}
+.tcard .chips b{font-variant-numeric:tabular-nums}
+.tcard .chips .z{color:#b9c4cc}
+/* class table */
+.tbl-wrap{overflow-x:auto}
+table.ct{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;table-layout:fixed}
+table.ct th,table.ct td{border-bottom:1px solid #eef2f5;padding:6px 8px;text-align:center}
+table.ct thead th{background:var(--wash);border-bottom:1px solid var(--line);font-weight:600;color:var(--ink2);font-size:12.5px}
+table.ct .th-t{width:74px;text-align:left;font-weight:600;padding-left:10px;letter-spacing:.03em}
+.pill{display:inline-block;min-width:54px;padding:2px 0;border-radius:2px;font-size:13px;line-height:1.5}
+.pill.y{background:#e0f0ec;color:#14584f;font-weight:600}
+.pill.n{background:#eef1f4;color:#5d6c78}
+.pill.u{background:#fbf1e2;color:#8f6529}
+table.ct .cc.seen{background:#f8fafb;font-weight:600;color:var(--brand)}
+.ct-cards{display:none}
+.ccard{border:1px solid var(--line);border-radius:3px;margin:0 0 10px}
+.ccard header{display:flex;justify-content:space-between;align-items:baseline;background:var(--wash);padding:8px 12px;border-bottom:1px solid var(--line)}
+.ccard header b{letter-spacing:.03em}
+.ccard header span{font-size:11.5px;color:var(--ink3)}
+.ccard ul{list-style:none;margin:0;padding:4px 12px 8px}
+.ccard li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-bottom:1px dotted #eef2f5;font-size:13px}
+.ccard li:last-child{border-bottom:0}
+.ccard i{font-style:normal;font-size:12px;padding:1px 8px;border-radius:2px;min-width:38px;text-align:center}
+.ccard i.y{background:#e4f2ef;color:#14584f;font-weight:600}
+.ccard i.n{background:#eef1f4;color:#5d6c78}
+.ccard i.u{background:var(--sand-bg);color:#8f6529}
+/* ratios */
+.ratios{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 26px}
+.ratio{border-top:2px solid var(--brand);padding:12px 0 0}
+.ratio .big{font-size:38px;line-height:1.05;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ratio .big span{font-size:16px;color:var(--ink3);font-weight:400;letter-spacing:0;margin-left:2px}
+.ratio .lab{font-size:14px;font-weight:600;margin-top:6px}
+.ratio.alt{border-top-color:var(--sand)}
+.ratio.alt .big{color:var(--sand)}
+.ratio.alt .big span{color:var(--ink3)}
+.classline{margin:0 0 26px;padding:14px 18px;background:var(--sand-bg);border-left:2px solid #dcc39a;font-size:16px;line-height:1.7;color:#5d4525}
+.ratio .des{font-size:12.5px;color:var(--ink3);line-height:1.5;margin-top:2px}
+/* blocks */
+.block{border:1px solid var(--line);border-radius:3px;padding:18px 20px;margin:0 0 16px}
+.block h3{font-size:16px;margin:0 0 10px;font-weight:600;letter-spacing:.01em}
+.block ol,.block ul{margin:0;padding-left:1.5em;font-size:17px;line-height:1.7}
+.block li{margin:0 0 5px}
+.gates{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);margin:0 0 8px}
+.gate{padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.gate .g{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.gate .g span{font-size:13px;font-weight:400;color:var(--ink3);letter-spacing:0}
+.gate .gl{font-size:14px;color:var(--ink2);margin-top:2px}
+.gate .gd{font-size:12px;color:var(--ink3)}
+.kv{font-size:17px;line-height:1.7;margin:0}
+.kv b{font-variant-numeric:tabular-nums}
+/* appendix */
+.quote{border-left:2px solid #cfe3e0;background:#fbfdfd;padding:16px 20px;margin:0 0 16px;font-size:17px;line-height:1.7;color:var(--ink)}
+.quote p{margin:0 0 8px}
+.quote p:last-child{margin:0}
+.quote .l2{font-size:15px;color:var(--ink2);padding-left:1.4em;text-indent:-1.4em}
+table.chg,table.sites{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;line-height:1.6}
+table.chg{table-layout:fixed}
+table.sites{table-layout:fixed}
+table.chg th,table.chg td,table.sites th,table.sites td{border-bottom:1px solid #eef2f5;padding:9px 10px;text-align:left;vertical-align:top}
+table.chg thead th,table.sites thead th{background:var(--wash);border-bottom:1px solid var(--line);font-weight:600;color:var(--ink2);font-size:12.5px}
+table.chg th.cs,table.chg td.stage{width:76px;font-weight:600;font-size:14px;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.chg tr:last-child td.stage{color:var(--teal)}
+table.sites td.site{width:100px;font-weight:600}
+table.sites td.chn{width:250px;color:var(--ink2)}
+table.sites td.dom{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;color:var(--ink2);overflow-wrap:anywhere}
+footer.pg{margin-top:70px;border-top:1px solid var(--line);padding:18px 0 0;font-size:12px;color:var(--ink3);line-height:1.65}
+footer.pg b{color:var(--ink2);font-weight:600}
+@media (max-width:900px){
+  table.mx th.corner{width:176px}
+  table.mx th.tier{width:40px}
+  table.mx th.tier i{font-size:9.5px}
+  table.mx tbody th.rh .nm{max-width:108px}
+  table.mx tbody th.rh code{font-size:10px;margin-right:4px}
+}
+@media (max-width:1024px){
+  .lgrid{grid-template-columns:repeat(2,1fr)}
+  .ratios{grid-template-columns:repeat(2,1fr)}
+  .gates{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  body{font-size:17px;line-height:1.7}
+  .wrap{padding:0 18px 56px}
+  .status{font-size:12px;padding:12px 0}
+  .status span+span::before{margin:0 7px}
+  .hero{padding-top:32px}
+  h1{font-size:30px}
+  .nav{font-size:12.5px;gap:4px 14px;margin-top:24px}
+  section{margin-top:46px;padding-top:22px}
+  .sec-head{gap:10px}
+  .sec-num{padding-top:2px}
+  h2{font-size:20px}
+  .mbr{display:inline}
+  .lead{font-size:16px;line-height:1.65}
+  .conclusion{font-size:16px;line-height:1.72}
+  .lgrid{grid-template-columns:1fr;gap:10px}
+  .lcard{padding:13px 13px 8px}
+  .lcard ol{font-size:14px;line-height:1.6}
+  .mx-wrap{display:none}
+  .mx-cards{display:block}
+  .ct-wrap{display:none}
+  .ct-cards{display:block}
+  .ratios{grid-template-columns:repeat(2,1fr);gap:10px 14px}
+  .ratio .big{font-size:30px}
+  .ratio .lab{font-size:13px}
+  .gates{grid-template-columns:repeat(2,1fr)}
+  .gate{padding-right:10px}
+  .block{padding:14px 14px}
+  .block ol,.block ul{font-size:14.5px;line-height:1.62;padding-left:1.3em}
+  table.chg{font-size:12px}
+  table.chg th,table.chg td{padding:7px 6px}
+  table.chg th.cs,table.chg td.stage{width:50px;font-size:13px}
+  table.chg th.cs{font-size:10.5px;line-height:1.35;padding:6px 3px}
+  table.sites{display:block}
+  table.sites thead{display:none}
+  table.sites tbody{display:block}
+  table.sites tr{display:block;padding:9px 0;border-bottom:1px solid #eef2f5}
+  table.sites td{display:block;border:0;padding:0}
+  table.sites td.site{font-size:14px;letter-spacing:.03em}
+  table.sites td.chn{font-size:12.5px;color:var(--ink2)}
+  table.sites td.dom{font-size:11px;color:var(--ink3);margin-top:1px}
+  .quote{padding:12px 14px;font-size:14.5px}
+  .quote .l2{font-size:13px}
+  details.fold>summary{padding:12px 14px 12px 42px;font-size:14.5px;line-height:1.45}
+  details.fold>summary::before{left:14px}
+  details.fold .fbody{padding:12px 14px 14px}
+  details.dx>summary{padding:13px 14px 13px 42px;font-size:15.5px;line-height:1.45}
+  details.dx>summary::before{left:14px}
+  .dbody{padding:14px 14px 18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="status"><span>口径 v1（frozen_rule.json）</span><span>数据截止 2026-12-08</span><span>非官方研究</span></div>
+
+<div class="hero">
+<div class="kicker">BRAUN · BT／AIO／BG · 箱内清单（WITB）</div>
+<h1>档位配置阶梯</h1>
+<p class="lede">11 档 × 47 件号，能确定自带的只有 70 格；完整清单只剩 36 个型号、9 个档位。</p>
+<nav class="nav"><a href="#s1"><b>01</b>结论</a><a href="#s2"><b>02</b>五份原文</a><a href="#s3"><b>03</b>档位×件号</a><a href="#s4"><b>04</b>类级答案</a><a href="#s5"><b>05</b>覆盖与口径</a><a href="#s6"><b>06</b>附录</a></nav>
+</div>
+
+<section id="s1">
+<div class="sec-head"><span class="sec-num">01</span><h2>十一档中十档达到文字清单门槛，<br class="mbr">完整清单只支持九档</h2></div>
+<p class="lead">以下三句为 <code>conclusions.md</code> 原文，未改写。判据与阈值见第 05 节。</p>
+<p class="conclusion"><span class="cnum">1.</span>「11 个档位中 10 档达到每档 ≥5 个型号有清单（BG7 仅 2 个型号，不适用 n≥5 判据）；其中 9 档（AIO3／AIO5／AIO7／AIO9／BT3／BT5／BT7／BT9／BG5）有 ≥2 份完整清单，可判『某类未出现』；BG3 无完整清单、BG7 仅 1 份，只能判『有』与『未核』。」</p><p class="conclusion"><span class="cnum">2.</span>「36 个完整清单型号里，同档位型号之间的配件分歧为 0–4 类：BT7 4 类（n=5）、BT5 3 类（n=4），其余各档 0–2 类。」</p><p class="conclusion"><span class="cnum">3.</span>「该幅度对『完整清单』判据敏感：严格判据下 BT7 的 4 类分歧消失（0 类），BT5 由 3 类降至 2 类，AIO5 由 2 类降至 1 类。故本报告只陈述观察到的分歧，不做档间排序；要支撑排序，每档需 ≥5 个完整清单型号，当前单档最多 5 个，仅达下限。」</p>
+<span class="src">来源 conclusions.md · frozen_rule.json · 口径 v1</span>
+</section>
+
+<section id="s2">
+<div class="sec-head"><span class="sec-num">02</span><h2>五站原文列出了不同的箱内条目</h2></div>
+<p class="lead">同为 Series 3 档，意大利、法国、西班牙、波兰、荷兰五站的装箱条目在 6 到 12 条之间，顺序也不同；逐站按条目计数，不把多件组合的一个条目当作一个实物件，也不把文字未提及解释为实际不配。</p>
+<div class="lgrid">
+<article class="lcard">
+<header>
+<div class="lmodel">AIO3500</div>
+<div class="lmeta">意大利站 IT · <b>6 条</b></div>
+<div class="lday">抓取日 2026-12-08</div>
+</header>
+<ol><li>Rifinitore All-in-One Series 3</li><li>Pettine scorrevole per barba 3-11 mm</li><li>Pettine scorrevole per capelli 13-21 mm</li><li>Pettine per le aree sensibili (pelle)</li><li>Spazzolina di pulizia</li><li>Alimentatore</li></ol>
+<footer>W1-00010–00015 · Type 5513</footer>
+</article>
+<article class="lcard">
+<header>
+<div class="lmodel">AIO3540</div>
+<div class="lmeta">法国站 FR · <b>9 条</b></div>
+<div class="lday">抓取日 2026-12-08</div>
+</header>
+<ol><li>Tondeuse Tout-en-un Series 3</li><li>Sabot à barbe coulissant 3-11 mm</li><li>Sabot coulissant pour cheveux 13-21 mm</li><li>Sabot pour peaux sensibles</li><li>Sabots fixes de 1 et 2 mm</li><li>Sabot de précision</li><li>Pochette avec cordon</li><li>Brosse de nettoyage</li><li>Câble intelligent Smart Plug</li></ol>
+<footer>W1-00054–00062 · Type 5513</footer>
+</article>
+<article class="lcard">
+<header>
+<div class="lmodel">AIO3565</div>
+<div class="lmeta">西班牙站 ES · <b>12 条</b></div>
+<div class="lday">抓取日 2026-12-08</div>
+</header>
+<ol><li>Recortadora todo en uno Series 3</li><li>Peine para barba de 3-11 mm</li><li>Peine para pelo de 13-21 mm</li><li>Recortadora para nariz y orejas</li><li>Minicabezal de afeitado</li><li>Peine para zonas sensibles (piel)</li><li>Peines fijos de 1 y 2 mm</li><li>Peine para cejas</li><li>Peine para perfilado</li><li>Estuche con cremallera</li><li>Cepillito de limpieza</li><li>Cargador SmartPlug</li></ol>
+<footer>W1-00166–00177 · Type 5513</footer>
+</article>
+<article class="lcard">
+<header>
+<div class="lmodel">AIO3500</div>
+<div class="lmeta">波兰站 PL · <b>6 条</b></div>
+<div class="lday">抓取日 2026-12-08</div>
+</header>
+<ol><li>Wielofunkcyjny trymer Series 3</li><li>Nasadka trymująca do brody 3–11 mm</li><li>Nasadka trymująca do włosów 13–21 mm</li><li>Nasadka grzebieniowa do okolic wrażliwych (skóra)</li><li>Szczoteczka do czyszczenia</li><li>Wtyczka SmartPlug</li></ol>
+<footer>W1-00022–00027 · Type 5513</footer>
+</article>
+<article class="lcard">
+<header>
+<div class="lmodel">AIO3540</div>
+<div class="lmeta">荷兰站 NL · <b>9 条</b></div>
+<div class="lday">抓取日 2026-12-08</div>
+</header>
+<ol><li>Alles-in-één trimmer Series 3</li><li>Verstelbare baardkam 3-11 mm</li><li>Verstelbare haarkam 13-21 mm</li><li>Kam voor gevoelige huid</li><li>Opzetkammen met 1 mm en 2 mm</li><li>Detailkam</li><li>Zakje met trekkoord</li><li>Reinigingsborsteltje</li><li>SmartPlug</li></ol>
+<footer>W1-00072–00080 · Type 5513</footer>
+</article></div>
+<p class="note"><b>读法：</b>条目数按当地页面清单行计。冻结 v1 的完整性判定按主表整格计数——同一型号·站点的多行原文算 1 条——因此这五份只作原文对照，不计入第 05 节的 36 个完整清单样本。</p>
+<span class="src">来源 in_box_master.csv · refs.csv（W1-00010–00015 / 00022–00027 / 00054–00062 / 00072–00080 / 00166–00177） · 口径 v1</span>
+</section>
+
+<section id="s3">
+<div class="sec-head"><span class="sec-num">03</span><h2>四十七个件号，<br class="mbr">七十格有自带证据</h2></div>
+<p class="lead">517 格 = 11 档 × 47 件号。70 格有自带证据；359 格未出现，其中 8 格是 BT／AIO 的挂架、结构不适用；44 格只有单份完整清单支持；44 格无完整清单可判。</p>
+<details class="dx">
+<summary>展开 11 档 × 47 件号矩阵（517 格）</summary>
+<div class="dbody">
+<div class="legend">
+<span><i class="lg-p3"></i>基线（≥80%）</span>
+<span><i class="lg-p2"></i>常见（≥50%）</span>
+<span><i class="lg-p1"></i>列而不结（&lt;50%）</span>
+<span><i class="lg-n"></i>未出现 351 格</span>
+<span><i class="lg-s"></i>未出现-单样本 44 格</span>
+<span><i class="lg-u"></i>未核 44 格</span>
+<span><i class="lg-x"></i>结构不适用 8 格</span>
+</div>
+
+<div class="mx-wrap">
+<table class="mx">
+<thead>
+<tr class="h1"><th class="corner" rowspan="2">件号 · 原名<small>格内＝自带型号数</small></th><th class="fam" colspan="4">BT 系列<i>18 个完整型号</i></th><th class="fam" colspan="4">AIO 系列<i>15 个完整型号</i></th><th class="fam" colspan="3">BG 系列<i>3 个完整型号</i></th></tr>
+<tr class="h2"><th class="tier"><b>BT3</b><i class="cl">完整清单</i><i class="cn">4 型号</i></th><th class="tier"><b>BT5</b><i class="cl">完整清单</i><i class="cn">4 型号</i></th><th class="tier"><b>BT7</b><i class="cl">完整清单</i><i class="cn">5 型号</i></th><th class="tier"><b>BT9</b><i class="cl">完整清单</i><i class="cn">5 型号</i></th><th class="tier fs"><b>AIO3</b><i class="cl">完整清单</i><i class="cn">4 型号</i></th><th class="tier"><b>AIO5</b><i class="cl">完整清单</i><i class="cn">3 型号</i></th><th class="tier"><b>AIO7</b><i class="cl">完整清单</i><i class="cn">5 型号</i></th><th class="tier"><b>AIO9</b><i class="cl">完整清单</i><i class="cn">3 型号</i></th><th class="tier fs"><b>BG3</b><i class="cl">完整清单</i><i class="cn">0 型号</i></th><th class="tier"><b>BG5</b><i class="cl">完整清单</i><i class="cn">2 型号</i></th><th class="tier"><b>BG7</b><i class="cl">完整清单</i><i class="cn">1 型号</i></th></tr>
+</thead>
+<tbody>
+<tr class="grp"><th colspan="12">梳齿与导向梳<i>19 个件号</i></th></tr><tr><th class="rh"><code>80731614</code><span class="nm" title="Fix comb, grey 1&amp;2&amp;3&amp;5&amp;sensitive">Fix comb, grey 1&amp;2&amp;3&amp;5&amp;sensitive</span></th><td class="c b-n" title="BT3 · 80731614｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80731614｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80731614｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80731614｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 80731614｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80731614｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80731614｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 80731614｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80731614｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80731614｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80731614｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80731615</code><span class="nm" title="Fix comb, black 1&amp;2&amp;3">Fix comb, black 1&amp;2&amp;3</span></th><td class="c b-n" title="BT3 · 80731615｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80731615｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80731615｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80731615｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 80731615｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80731615｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80731615｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 80731615｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80731615｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80731615｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80731615｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80731616</code><span class="nm" title="Sliding hair comb, black 13-21">Sliding hair comb, black 13-21</span></th><td class="c b-n" title="BT3 · 80731616｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80731616｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80731616｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80731616｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p3 fs" title="AIO3 · 80731616｜自带 5/6（83.33%）· 完整清单 4 个型号">5</td><td class="c p3" title="AIO5 · 80731616｜自带 5/6（83.33%）· 完整清单 3 个型号">5</td><td class="c p2" title="AIO7 · 80731616｜自带 6/8（75.00%）· 完整清单 5 个型号">6</td><td class="c p1" title="AIO9 · 80731616｜自带 4/10（40.00%）· 完整清单 3 个型号">4</td><td class="c b-u fs" title="BG3 · 80731616｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80731616｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80731616｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80731617</code><span class="nm" title="Sliding beard comb, black 3-11">Sliding beard comb, black 3-11</span></th><td class="c b-n" title="BT3 · 80731617｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80731617｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80731617｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80731617｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p3 fs" title="AIO3 · 80731617｜自带 5/6（83.33%）· 完整清单 4 个型号">5</td><td class="c p3" title="AIO5 · 80731617｜自带 5/6（83.33%）· 完整清单 3 个型号">5</td><td class="c p2" title="AIO7 · 80731617｜自带 6/8（75.00%）· 完整清单 5 个型号">6</td><td class="c p1" title="AIO9 · 80731617｜自带 4/10（40.00%）· 完整清单 3 个型号">4</td><td class="c b-u fs" title="BG3 · 80731617｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80731617｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80731617｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80731619</code><span class="nm" title="Precision beard comb, black 1-10 mm">Precision beard comb, black 1-10 mm</span></th><td class="c b-n" title="BT3 · 80731619｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80731619｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80731619｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80731619｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 80731619｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80731619｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80731619｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 80731619｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80731619｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80731619｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80731619｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80738151</code><span class="nm" title="Fix comb (1mm &amp; sensitiv), green">Fix comb (1mm &amp; sensitiv), green</span></th><td class="c b-n" title="BT3 · 80738151｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80738151｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80738151｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80738151｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 80738151｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80738151｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80738151｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 80738151｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80738151｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80738151｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80738151｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80741397</code><span class="nm" title="Detail Comb Improved">Detail Comb Improved</span></th><td class="c p2" title="BT3 · 80741397｜自带 3/5（60.00%）· 完整清单 4 个型号">3</td><td class="c p3" title="BT5 · 80741397｜自带 4/5（80.00%）· 完整清单 4 个型号">4</td><td class="c b-n" title="BT7 · 80741397｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80741397｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p2 fs" title="AIO3 · 80741397｜自带 4/6（66.67%）· 完整清单 4 个型号">4</td><td class="c p3" title="AIO5 · 80741397｜自带 6/6（100.00%）· 完整清单 3 个型号">6</td><td class="c p2" title="AIO7 · 80741397｜自带 5/8（62.50%）· 完整清单 5 个型号">5</td><td class="c b-n" title="AIO9 · 80741397｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80741397｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80741397｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80741397｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80741398</code><span class="nm" title="Fading combs">Fading combs</span></th><td class="c b-n" title="BT3 · 80741398｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="BT5 · 80741398｜自带 2/5（40.00%）· 完整清单 4 个型号">2</td><td class="c p1" title="BT7 · 80741398｜自带 2/5（40.00%）· 完整清单 5 个型号">2</td><td class="c p2" title="BT9 · 80741398｜自带 4/8（50.00%）· 完整清单 5 个型号">4</td><td class="c b-n fs" title="AIO3 · 80741398｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80741398｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="AIO7 · 80741398｜自带 2/8（25.00%）· 完整清单 5 个型号">2</td><td class="c p2" title="AIO9 · 80741398｜自带 5/10（50.00%）· 完整清单 3 个型号">5</td><td class="c b-u fs" title="BG3 · 80741398｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80741398｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80741398｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80741399</code><span class="nm" title="Precision Beard Comb 0,5-10 PRO">Precision Beard Comb 0,5-10 PRO</span></th><td class="c b-n" title="BT3 · 80741399｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80741399｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80741399｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p2" title="BT9 · 80741399｜自带 5/8（62.50%）· 完整清单 5 个型号">5</td><td class="c b-n fs" title="AIO3 · 80741399｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80741399｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80741399｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="AIO9 · 80741399｜自带 1/10（10.00%）· 完整清单 3 个型号">1</td><td class="c b-u fs" title="BG3 · 80741399｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80741399｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80741399｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80741400</code><span class="nm" title="Eyebrow comb">Eyebrow comb</span></th><td class="c b-n" title="BT3 · 80741400｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80741400｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80741400｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80741400｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1 fs" title="AIO3 · 80741400｜自带 2/6（33.33%）· 完整清单 4 个型号">2</td><td class="c p1" title="AIO5 · 80741400｜自带 2/6（33.33%）· 完整清单 3 个型号">2</td><td class="c p2" title="AIO7 · 80741400｜自带 5/8（62.50%）· 完整清单 5 个型号">5</td><td class="c p2" title="AIO9 · 80741400｜自带 5/10（50.00%）· 完整清单 3 个型号">5</td><td class="c b-u fs" title="BG3 · 80741400｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80741400｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80741400｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80741401</code><span class="nm" title="Precision Hair Comb 10,5-20">Precision Hair Comb 10,5-20</span></th><td class="c p3" title="BT3 · 80741401｜自带 4/5（80.00%）· 完整清单 4 个型号">4</td><td class="c p3" title="BT5 · 80741401｜自带 4/5（80.00%）· 完整清单 4 个型号">4</td><td class="c p3" title="BT7 · 80741401｜自带 4/5（80.00%）· 完整清单 5 个型号">4</td><td class="c p2" title="BT9 · 80741401｜自带 5/8（62.50%）· 完整清单 5 个型号">5</td><td class="c b-n fs" title="AIO3 · 80741401｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80741401｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80741401｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="AIO9 · 80741401｜自带 1/10（10.00%）· 完整清单 3 个型号">1</td><td class="c b-u fs" title="BG3 · 80741401｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80741401｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80741401｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80741402</code><span class="nm" title="Precision Beard Comb 0,5-10">Precision Beard Comb 0,5-10</span></th><td class="c p3" title="BT3 · 80741402｜自带 5/5（100.00%）· 完整清单 4 个型号">5</td><td class="c p3" title="BT5 · 80741402｜自带 5/5（100.00%）· 完整清单 4 个型号">5</td><td class="c p3" title="BT7 · 80741402｜自带 4/5（80.00%）· 完整清单 5 个型号">4</td><td class="c b-n" title="BT9 · 80741402｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 80741402｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80741402｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80741402｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 80741402｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80741402｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80741402｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80741402｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81634455</code><span class="nm" title="Sliding hair comb">Sliding hair comb</span></th><td class="c b-n" title="BT3 · 81634455｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81634455｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81634455｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81634455｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81634455｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81634455｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81634455｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81634455｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81634455｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81634455｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81634455｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81634457</code><span class="nm" title="Precision hair comb">Precision hair comb</span></th><td class="c b-n" title="BT3 · 81634457｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81634457｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81634457｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81634457｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81634457｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81634457｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81634457｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81634457｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81634457｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81634457｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81634457｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81695621</code><span class="nm" title="Sliding beard comb 2019 black grey">Sliding beard comb 2019 black grey</span></th><td class="c b-n" title="BT3 · 81695621｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81695621｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81695621｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81695621｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81695621｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81695621｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81695621｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81695621｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81695621｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81695621｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81695621｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81695622</code><span class="nm" title="Fix comb 1mm 2019">Fix comb 1mm 2019</span></th><td class="c b-n" title="BT3 · 81695622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81695622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81695622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81695622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81695622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81695622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81695622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81695622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81695622｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81695622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81695622｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81695624</code><span class="nm" title="Fix comb 2 mm 2019">Fix comb 2 mm 2019</span></th><td class="c b-n" title="BT3 · 81695624｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81695624｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81695624｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81695624｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81695624｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81695624｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81695624｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81695624｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81695624｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81695624｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81695624｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81695625</code><span class="nm" title="Fix comb 2mm metal">Fix comb 2mm metal</span></th><td class="c b-n" title="BT3 · 81695625｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81695625｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81695625｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81695625｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81695625｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81695625｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81695625｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81695625｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81695625｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81695625｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81695625｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81695628</code><span class="nm" title="Precision beard comb 2019">Precision beard comb 2019</span></th><td class="c b-n" title="BT3 · 81695628｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81695628｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81695628｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81695628｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81695628｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81695628｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81695628｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81695628｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81695628｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81695628｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81695628｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr class="grp"><th colspan="12">修剪与剃刮刀头<i>12 个件号</i></th></tr><tr><th class="rh"><code>80731620</code><span class="nm" title="Trimmer head, grey 25">Trimmer head, grey 25</span></th><td class="c b-n" title="BT3 · 80731620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80731620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80731620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80731620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 80731620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80731620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80731620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 80731620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80731620｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80731620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80731620｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80731622</code><span class="nm" title="Metal head, black 17">Metal head, black 17</span></th><td class="c b-n" title="BT3 · 80731622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80731622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80731622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80731622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 80731622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80731622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80731622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 80731622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80731622｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80731622｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80731622｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80731623</code><span class="nm" title="Bodygrooming head, black">Bodygrooming head, black</span></th><td class="c b-n" title="BT3 · 80731623｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80731623｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80731623｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80731623｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 80731623｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80731623｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80731623｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 80731623｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80731623｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c p2" title="BG5 · 80731623｜自带 3/6（50.00%）· 完整清单 2 个型号">3</td><td class="c b-s" title="BG7 · 80731623｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80745422</code><span class="nm" title="Metal Head Black 17 Pro Blade">Metal Head Black 17 Pro Blade</span></th><td class="c b-n" title="BT3 · 80745422｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80745422｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80745422｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80745422｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 80745422｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80745422｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80745422｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 80745422｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80745422｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80745422｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80745422｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80759322</code><span class="nm" title="ProDetail Head Metal">ProDetail Head Metal</span></th><td class="c b-n" title="BT3 · 80759322｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80759322｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="BT7 · 80759322｜自带 2/5（40.00%）· 完整清单 5 个型号">2</td><td class="c p2" title="BT9 · 80759322｜自带 5/8（62.50%）· 完整清单 5 个型号">5</td><td class="c b-n fs" title="AIO3 · 80759322｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80759322｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="AIO7 · 80759322｜自带 2/8（25.00%）· 完整清单 5 个型号">2</td><td class="c p2" title="AIO9 · 80759322｜自带 7/10（70.00%）· 完整清单 3 个型号">7</td><td class="c b-u fs" title="BG3 · 80759322｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80759322｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80759322｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80759323</code><span class="nm" title="ProContour Head Metal">ProContour Head Metal</span></th><td class="c b-n" title="BT3 · 80759323｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80759323｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80759323｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="BT9 · 80759323｜自带 3/8（37.50%）· 完整清单 5 个型号">3</td><td class="c b-n fs" title="AIO3 · 80759323｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80759323｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80759323｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="AIO9 · 80759323｜自带 2/10（20.00%）· 完整清单 3 个型号">2</td><td class="c b-u fs" title="BG3 · 80759323｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80759323｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80759323｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81634451</code><span class="nm" title="Main trimmer head">Main trimmer head</span></th><td class="c b-n" title="BT3 · 81634451｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81634451｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81634451｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81634451｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81634451｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81634451｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81634451｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81634451｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1 fs" title="BG3 · 81634451｜自带 1/5（20.00%）· 完整清单 0 个型号">1</td><td class="c b-n" title="BG5 · 81634451｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81634451｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81634458</code><span class="nm" title="Ear and nose trimmer head">Ear and nose trimmer head</span></th><td class="c b-n" title="BT3 · 81634458｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81634458｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81634458｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81634458｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1 fs" title="AIO3 · 81634458｜自带 1/6（16.67%）· 完整清单 4 个型号">1</td><td class="c p1" title="AIO5 · 81634458｜自带 2/6（33.33%）· 完整清单 3 个型号">2</td><td class="c p3" title="AIO7 · 81634458｜自带 7/8（87.50%）· 完整清单 5 个型号">7</td><td class="c p2" title="AIO9 · 81634458｜自带 7/10（70.00%）· 完整清单 3 个型号">7</td><td class="c b-u fs" title="BG3 · 81634458｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81634458｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81634458｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81634459</code><span class="nm" title="Detail trimmer head">Detail trimmer head</span></th><td class="c b-n" title="BT3 · 81634459｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81634459｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="BT7 · 81634459｜自带 1/5（20.00%）· 完整清单 5 个型号">1</td><td class="c b-n" title="BT9 · 81634459｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81634459｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81634459｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81634459｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81634459｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81634459｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81634459｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81634459｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81634460</code><span class="nm" title="Body groomer head">Body groomer head</span></th><td class="c b-n" title="BT3 · 81634460｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81634460｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81634460｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81634460｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81634460｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81634460｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81634460｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81634460｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81634460｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81634460｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81634460｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81695620</code><span class="nm" title="Main trimmer head, metal">Main trimmer head, metal</span></th><td class="c b-n" title="BT3 · 81695620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81695620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81695620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81695620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81695620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81695620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81695620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81695620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81695620｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81695620｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81695620｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81695626</code><span class="nm" title="Foil shaver head mini">Foil shaver head mini</span></th><td class="c p1" title="BT3 · 81695626｜自带 2/5（40.00%）· 完整清单 4 个型号">2</td><td class="c p2" title="BT5 · 81695626｜自带 3/5（60.00%）· 完整清单 4 个型号">3</td><td class="c p1" title="BT7 · 81695626｜自带 1/5（20.00%）· 完整清单 5 个型号">1</td><td class="c b-n" title="BT9 · 81695626｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1 fs" title="AIO3 · 81695626｜自带 2/6（33.33%）· 完整清单 4 个型号">2</td><td class="c p1" title="AIO5 · 81695626｜自带 2/6（33.33%）· 完整清单 3 个型号">2</td><td class="c b-n" title="AIO7 · 81695626｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81695626｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81695626｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81695626｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81695626｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr class="grp"><th colspan="12">外接电源<i>13 个件号</i></th></tr><tr><th class="rh"><code>80761298</code><span class="nm" title="Low Power Simple Plug 5V NA/JP 5221">Low Power Simple Plug 5V NA/JP 5221</span></th><td class="c b-n" title="BT3 · 80761298｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80761298｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80761298｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 80761298｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 80761298｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 80761298｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 80761298｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 80761298｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80761298｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80761298｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80761298｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>80761299</code><span class="nm" title="Low Power Simple Plug 5V UK 5221">Low Power Simple Plug 5V UK 5221</span></th><td class="c b-n" title="BT3 · 80761299｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="BT5 · 80761299｜自带 1/5（20.00%）· 完整清单 4 个型号">1</td><td class="c b-n" title="BT7 · 80761299｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="BT9 · 80761299｜自带 1/8（12.50%）· 完整清单 5 个型号">1</td><td class="c b-n fs" title="AIO3 · 80761299｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="AIO5 · 80761299｜自带 1/6（16.67%）· 完整清单 3 个型号">1</td><td class="c p1" title="AIO7 · 80761299｜自带 1/8（12.50%）· 完整清单 5 个型号">1</td><td class="c b-n" title="AIO9 · 80761299｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1 fs" title="BG3 · 80761299｜自带 1/5（20.00%）· 完整清单 0 个型号">1</td><td class="c p1" title="BG5 · 80761299｜自带 1/6（16.67%）· 完整清单 2 个型号">1</td><td class="c p1" title="BG7 · 80761299｜自带 1/2（50.00%）· 完整清单 1 个型号">1</td></tr><tr><th class="rh"><code>80761300</code><span class="nm" title="Low Power Simple Plug 5V MN 5221">Low Power Simple Plug 5V MN 5221</span></th><td class="c b-n" title="BT3 · 80761300｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="BT5 · 80761300｜自带 1/5（20.00%）· 完整清单 4 个型号">1</td><td class="c b-n" title="BT7 · 80761300｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="BT9 · 80761300｜自带 3/8（37.50%）· 完整清单 5 个型号">3</td><td class="c b-n fs" title="AIO3 · 80761300｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="AIO5 · 80761300｜自带 2/6（33.33%）· 完整清单 3 个型号">2</td><td class="c p2" title="AIO7 · 80761300｜自带 4/8（50.00%）· 完整清单 5 个型号">4</td><td class="c b-n" title="AIO9 · 80761300｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p2 fs" title="BG3 · 80761300｜自带 3/5（60.00%）· 完整清单 0 个型号">3</td><td class="c p1" title="BG5 · 80761300｜自带 2/6（33.33%）· 完整清单 2 个型号">2</td><td class="c p1" title="BG7 · 80761300｜自带 1/2（50.00%）· 完整清单 1 个型号">1</td></tr><tr><th class="rh"><code>81635668</code><span class="nm" title="Power supply 5511 2,3V AU">Power supply 5511 2,3V AU</span></th><td class="c b-n" title="BT3 · 81635668｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81635668｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81635668｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81635668｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81635668｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81635668｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81635668｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81635668｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81635668｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81635668｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81635668｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81635669</code><span class="nm" title="Power supply 5511 2,3V AP">Power supply 5511 2,3V AP</span></th><td class="c b-n" title="BT3 · 81635669｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81635669｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81635669｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81635669｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81635669｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81635669｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81635669｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81635669｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81635669｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81635669｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81635669｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81719643</code><span class="nm" title="Smart Plug, NA/JP, black, 5217">Smart Plug, NA/JP, black, 5217</span></th><td class="c b-n" title="BT3 · 81719643｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81719643｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81719643｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81719643｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81719643｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81719643｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81719643｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81719643｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81719643｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c p1" title="BG5 · 81719643｜自带 1/6（16.67%）· 完整清单 2 个型号">1</td><td class="c b-s" title="BG7 · 81719643｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81719645</code><span class="nm" title="Smart Plug, AU, black, 5217">Smart Plug, AU, black, 5217</span></th><td class="c b-n" title="BT3 · 81719645｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81719645｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81719645｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81719645｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81719645｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81719645｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81719645｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81719645｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81719645｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81719645｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81719645｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81719646</code><span class="nm" title="Smart Plug, AP (UK-3pin), black, 5217">Smart Plug, AP (UK-3pin), black, 5217</span></th><td class="c b-n" title="BT3 · 81719646｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81719646｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81719646｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81719646｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81719646｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81719646｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81719646｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81719646｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81719646｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81719646｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81719646｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81730026</code><span class="nm" title="Power supply 5520 2,3V MN">Power supply 5520 2,3V MN</span></th><td class="c b-n" title="BT3 · 81730026｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81730026｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81730026｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81730026｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81730026｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81730026｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81730026｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81730026｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81730026｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81730026｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81730026｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81730030</code><span class="nm" title="Power supply 5520 2,3V NA">Power supply 5520 2,3V NA</span></th><td class="c b-n" title="BT3 · 81730030｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81730030｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81730030｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81730030｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81730030｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81730030｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81730030｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81730030｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81730030｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81730030｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81730030｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81741500</code><span class="nm" title="Smart Plug, MN, black, 5217">Smart Plug, MN, black, 5217</span></th><td class="c b-n" title="BT3 · 81741500｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81741500｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81741500｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81741500｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81741500｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81741500｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81741500｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81741500｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81741500｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81741500｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81741500｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81742209</code><span class="nm" title="Smart Plug NA/JP black 6V 5698 Bulk">Smart Plug NA/JP black 6V 5698 Bulk</span></th><td class="c b-n" title="BT3 · 81742209｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81742209｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81742209｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81742209｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81742209｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81742209｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81742209｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81742209｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81742209｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81742209｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81742209｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81747675</code><span class="nm" title="Smart Plug MN black 6V 5698 Bulk">Smart Plug MN black 6V 5698 Bulk</span></th><td class="c b-n" title="BT3 · 81747675｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81747675｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 81747675｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT9 · 81747675｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p2 fs" title="AIO3 · 81747675｜自带 4/6（66.67%）· 完整清单 4 个型号">4</td><td class="c b-n" title="AIO5 · 81747675｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81747675｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81747675｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81747675｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81747675｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81747675｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr class="grp"><th colspan="12">充电底座<i>2 个件号</i></th></tr><tr><th class="rh"><code>80761291</code><span class="nm" title="Charging stand Type 5810, black">Charging stand Type 5810, black</span></th><td class="c b-n" title="BT3 · 80761291｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 80761291｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT7 · 80761291｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p2" title="BT9 · 80761291｜自带 4/8（50.00%）· 完整清单 5 个型号">4</td><td class="c b-n fs" title="AIO3 · 80761291｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="AIO5 · 80761291｜自带 1/6（16.67%）· 完整清单 3 个型号">1</td><td class="c b-n" title="AIO7 · 80761291｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 80761291｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 80761291｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80761291｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 80761291｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr><th class="rh"><code>81695627</code><span class="nm" title="Charging stand">Charging stand</span></th><td class="c b-n" title="BT3 · 81695627｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="BT5 · 81695627｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="BT7 · 81695627｜自带 1/5（20.00%）· 完整清单 5 个型号">1</td><td class="c b-n" title="BT9 · 81695627｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n fs" title="AIO3 · 81695627｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO5 · 81695627｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO7 · 81695627｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-n" title="AIO9 · 81695627｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-u fs" title="BG3 · 81695627｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 81695627｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c b-s" title="BG7 · 81695627｜未出现-单样本（仅 1 份完整清单）"><span aria-hidden="true">○</span></td></tr><tr class="grp"><th colspan="12">挂架<i>1 个件号</i></th></tr><tr><th class="rh"><code>80817892</code><span class="nm" title="Bathroom Hanger (mid grey, light grey)">Bathroom Hanger (mid grey, light grey)</span></th><td class="c b-x" title="结构不适用：BT／AIO 不带挂架"><span aria-hidden="true">╱</span></td><td class="c b-x" title="结构不适用：BT／AIO 不带挂架"><span aria-hidden="true">╱</span></td><td class="c b-x" title="结构不适用：BT／AIO 不带挂架"><span aria-hidden="true">╱</span></td><td class="c b-x" title="结构不适用：BT／AIO 不带挂架"><span aria-hidden="true">╱</span></td><td class="c b-x fs" title="结构不适用：BT／AIO 不带挂架"><span aria-hidden="true">╱</span></td><td class="c b-x" title="结构不适用：BT／AIO 不带挂架"><span aria-hidden="true">╱</span></td><td class="c b-x" title="结构不适用：BT／AIO 不带挂架"><span aria-hidden="true">╱</span></td><td class="c b-x" title="结构不适用：BT／AIO 不带挂架"><span aria-hidden="true">╱</span></td><td class="c b-u fs" title="BG3 · 80817892｜未核（该档无完整清单）"><span aria-hidden="true">?</span></td><td class="c b-n" title="BG5 · 80817892｜未出现（完整清单均未列）"><span aria-hidden="true">–</span></td><td class="c p1" title="BG7 · 80817892｜自带 1/2（50.00%）· 完整清单 1 个型号">1</td></tr>
+</tbody>
+</table>
+</div>
+<div class="mx-cards">
+<article class="tcard">
+<header><b>BT3</b><span class="hmeta"><i>有清单 <b>5</b> 型号</i><i>完整清单 <b>4</b> 型号</i><i>命中 <b>4</b> 件号</i></span></header>
+<div class="lhead"><span>件号 · 原名</span><span>自带型号数 / 有清单型号数</span></div>
+<ul><li><code>80741397</code><span class="nm">Detail Comb Improved</span><span class="cnt">3<em>/5</em></span></li><li><code>80741401</code><span class="nm">Precision Hair Comb 10,5-20</span><span class="cnt">4<em>/5</em></span></li><li><code>80741402</code><span class="nm">Precision Beard Comb 0,5-10</span><span class="cnt">5<em>/5</em></span></li><li><code>81695626</code><span class="nm">Foil shaver head mini</span><span class="cnt">2<em>/5</em></span></li></ul>
+<div class="chips"><span class="">未出现 <b>42</b> 格</span><span class="z">未出现-单样本 <b>0</b> 格</span><span class="z">未核 <b>0</b> 格</span><span class="">结构不适用 <b>1</b> 格</span></div>
+</article>
+<article class="tcard">
+<header><b>BT5</b><span class="hmeta"><i>有清单 <b>5</b> 型号</i><i>完整清单 <b>4</b> 型号</i><i>命中 <b>7</b> 件号</i></span></header>
+<div class="lhead"><span>件号 · 原名</span><span>自带型号数 / 有清单型号数</span></div>
+<ul><li><code>80741397</code><span class="nm">Detail Comb Improved</span><span class="cnt">4<em>/5</em></span></li><li><code>80741398</code><span class="nm">Fading combs</span><span class="cnt">2<em>/5</em></span></li><li><code>80741401</code><span class="nm">Precision Hair Comb 10,5-20</span><span class="cnt">4<em>/5</em></span></li><li><code>80741402</code><span class="nm">Precision Beard Comb 0,5-10</span><span class="cnt">5<em>/5</em></span></li><li><code>80761299</code><span class="nm">Low Power Simple Plug 5V UK 5221</span><span class="cnt">1<em>/5</em></span></li><li><code>80761300</code><span class="nm">Low Power Simple Plug 5V MN 5221</span><span class="cnt">1<em>/5</em></span></li><li><code>81695626</code><span class="nm">Foil shaver head mini</span><span class="cnt">3<em>/5</em></span></li></ul>
+<div class="chips"><span class="">未出现 <b>39</b> 格</span><span class="z">未出现-单样本 <b>0</b> 格</span><span class="z">未核 <b>0</b> 格</span><span class="">结构不适用 <b>1</b> 格</span></div>
+</article>
+<article class="tcard">
+<header><b>BT7</b><span class="hmeta"><i>有清单 <b>5</b> 型号</i><i>完整清单 <b>5</b> 型号</i><i>命中 <b>7</b> 件号</i></span></header>
+<div class="lhead"><span>件号 · 原名</span><span>自带型号数 / 有清单型号数</span></div>
+<ul><li><code>80741398</code><span class="nm">Fading combs</span><span class="cnt">2<em>/5</em></span></li><li><code>80741401</code><span class="nm">Precision Hair Comb 10,5-20</span><span class="cnt">4<em>/5</em></span></li><li><code>80741402</code><span class="nm">Precision Beard Comb 0,5-10</span><span class="cnt">4<em>/5</em></span></li><li><code>80759322</code><span class="nm">ProDetail Head Metal</span><span class="cnt">2<em>/5</em></span></li><li><code>81634459</code><span class="nm">Detail trimmer head</span><span class="cnt">1<em>/5</em></span></li><li><code>81695626</code><span class="nm">Foil shaver head mini</span><span class="cnt">1<em>/5</em></span></li><li><code>81695627</code><span class="nm">Charging stand</span><span class="cnt">1<em>/5</em></span></li></ul>
+<div class="chips"><span class="">未出现 <b>39</b> 格</span><span class="z">未出现-单样本 <b>0</b> 格</span><span class="z">未核 <b>0</b> 格</span><span class="">结构不适用 <b>1</b> 格</span></div>
+</article>
+<article class="tcard">
+<header><b>BT9</b><span class="hmeta"><i>有清单 <b>8</b> 型号</i><i>完整清单 <b>5</b> 型号</i><i>命中 <b>8</b> 件号</i></span></header>
+<div class="lhead"><span>件号 · 原名</span><span>自带型号数 / 有清单型号数</span></div>
+<ul><li><code>80741398</code><span class="nm">Fading combs</span><span class="cnt">4<em>/8</em></span></li><li><code>80741399</code><span class="nm">Precision Beard Comb 0,5-10 PRO</span><span class="cnt">5<em>/8</em></span></li><li><code>80741401</code><span class="nm">Precision Hair Comb 10,5-20</span><span class="cnt">5<em>/8</em></span></li><li><code>80759322</code><span class="nm">ProDetail Head Metal</span><span class="cnt">5<em>/8</em></span></li><li><code>80759323</code><span class="nm">ProContour Head Metal</span><span class="cnt">3<em>/8</em></span></li><li><code>80761291</code><span class="nm">Charging stand Type 5810, black</span><span class="cnt">4<em>/8</em></span></li><li><code>80761299</code><span class="nm">Low Power Simple Plug 5V UK 5221</span><span class="cnt">1<em>/8</em></span></li><li><code>80761300</code><span class="nm">Low Power Simple Plug 5V MN 5221</span><span class="cnt">3<em>/8</em></span></li></ul>
+<div class="chips"><span class="">未出现 <b>38</b> 格</span><span class="z">未出现-单样本 <b>0</b> 格</span><span class="z">未核 <b>0</b> 格</span><span class="">结构不适用 <b>1</b> 格</span></div>
+</article>
+<article class="tcard">
+<header><b>AIO3</b><span class="hmeta"><i>有清单 <b>6</b> 型号</i><i>完整清单 <b>4</b> 型号</i><i>命中 <b>7</b> 件号</i></span></header>
+<div class="lhead"><span>件号 · 原名</span><span>自带型号数 / 有清单型号数</span></div>
+<ul><li><code>80731616</code><span class="nm">Sliding hair comb, black 13-21</span><span class="cnt">5<em>/6</em></span></li><li><code>80731617</code><span class="nm">Sliding beard comb, black 3-11</span><span class="cnt">5<em>/6</em></span></li><li><code>80741397</code><span class="nm">Detail Comb Improved</span><span class="cnt">4<em>/6</em></span></li><li><code>80741400</code><span class="nm">Eyebrow comb</span><span class="cnt">2<em>/6</em></span></li><li><code>81634458</code><span class="nm">Ear and nose trimmer head</span><span class="cnt">1<em>/6</em></span></li><li><code>81695626</code><span class="nm">Foil shaver head mini</span><span class="cnt">2<em>/6</em></span></li><li><code>81747675</code><span class="nm">Smart Plug MN black 6V 5698 Bulk</span><span class="cnt">4<em>/6</em></span></li></ul>
+<div class="chips"><span class="">未出现 <b>39</b> 格</span><span class="z">未出现-单样本 <b>0</b> 格</span><span class="z">未核 <b>0</b> 格</span><span class="">结构不适用 <b>1</b> 格</span></div>
+</article>
+<article class="tcard">
+<header><b>AIO5</b><span class="hmeta"><i>有清单 <b>6</b> 型号</i><i>完整清单 <b>3</b> 型号</i><i>命中 <b>9</b> 件号</i></span></header>
+<div class="lhead"><span>件号 · 原名</span><span>自带型号数 / 有清单型号数</span></div>
+<ul><li><code>80731616</code><span class="nm">Sliding hair comb, black 13-21</span><span class="cnt">5<em>/6</em></span></li><li><code>80731617</code><span class="nm">Sliding beard comb, black 3-11</span><span class="cnt">5<em>/6</em></span></li><li><code>80741397</code><span class="nm">Detail Comb Improved</span><span class="cnt">6<em>/6</em></span></li><li><code>80741400</code><span class="nm">Eyebrow comb</span><span class="cnt">2<em>/6</em></span></li><li><code>80761291</code><span class="nm">Charging stand Type 5810, black</span><span class="cnt">1<em>/6</em></span></li><li><code>80761299</code><span class="nm">Low Power Simple Plug 5V UK 5221</span><span class="cnt">1<em>/6</em></span></li><li><code>80761300</code><span class="nm">Low Power Simple Plug 5V MN 5221</span><span class="cnt">2<em>/6</em></span></li><li><code>81634458</code><span class="nm">Ear and nose trimmer head</span><span class="cnt">2<em>/6</em></span></li><li><code>81695626</code><span class="nm">Foil shaver head mini</span><span class="cnt">2<em>/6</em></span></li></ul>
+<div class="chips"><span class="">未出现 <b>37</b> 格</span><span class="z">未出现-单样本 <b>0</b> 格</span><span class="z">未核 <b>0</b> 格</span><span class="">结构不适用 <b>1</b> 格</span></div>
+</article>
+<article class="tcard">
+<header><b>AIO7</b><span class="hmeta"><i>有清单 <b>8</b> 型号</i><i>完整清单 <b>5</b> 型号</i><i>命中 <b>9</b> 件号</i></span></header>
+<div class="lhead"><span>件号 · 原名</span><span>自带型号数 / 有清单型号数</span></div>
+<ul><li><code>80731616</code><span class="nm">Sliding hair comb, black 13-21</span><span class="cnt">6<em>/8</em></span></li><li><code>80731617</code><span class="nm">Sliding beard comb, black 3-11</span><span class="cnt">6<em>/8</em></span></li><li><code>80741397</code><span class="nm">Detail Comb Improved</span><span class="cnt">5<em>/8</em></span></li><li><code>80741398</code><span class="nm">Fading combs</span><span class="cnt">2<em>/8</em></span></li><li><code>80741400</code><span class="nm">Eyebrow comb</span><span class="cnt">5<em>/8</em></span></li><li><code>80759322</code><span class="nm">ProDetail Head Metal</span><span class="cnt">2<em>/8</em></span></li><li><code>80761299</code><span class="nm">Low Power Simple Plug 5V UK 5221</span><span class="cnt">1<em>/8</em></span></li><li><code>80761300</code><span class="nm">Low Power Simple Plug 5V MN 5221</span><span class="cnt">4<em>/8</em></span></li><li><code>81634458</code><span class="nm">Ear and nose trimmer head</span><span class="cnt">7<em>/8</em></span></li></ul>
+<div class="chips"><span class="">未出现 <b>37</b> 格</span><span class="z">未出现-单样本 <b>0</b> 格</span><span class="z">未核 <b>0</b> 格</span><span class="">结构不适用 <b>1</b> 格</span></div>
+</article>
+<article class="tcard">
+<header><b>AIO9</b><span class="hmeta"><i>有清单 <b>10</b> 型号</i><i>完整清单 <b>3</b> 型号</i><i>命中 <b>9</b> 件号</i></span></header>
+<div class="lhead"><span>件号 · 原名</span><span>自带型号数 / 有清单型号数</span></div>
+<ul><li><code>80731616</code><span class="nm">Sliding hair comb, black 13-21</span><span class="cnt">4<em>/10</em></span></li><li><code>80731617</code><span class="nm">Sliding beard comb, black 3-11</span><span class="cnt">4<em>/10</em></span></li><li><code>80741398</code><span class="nm">Fading combs</span><span class="cnt">5<em>/10</em></span></li><li><code>80741399</code><span class="nm">Precision Beard Comb 0,5-10 PRO</span><span class="cnt">1<em>/10</em></span></li><li><code>80741400</code><span class="nm">Eyebrow comb</span><span class="cnt">5<em>/10</em></span></li><li><code>80741401</code><span class="nm">Precision Hair Comb 10,5-20</span><span class="cnt">1<em>/10</em></span></li><li><code>80759322</code><span class="nm">ProDetail Head Metal</span><span class="cnt">7<em>/10</em></span></li><li><code>80759323</code><span class="nm">ProContour Head Metal</span><span class="cnt">2<em>/10</em></span></li><li><code>81634458</code><span class="nm">Ear and nose trimmer head</span><span class="cnt">7<em>/10</em></span></li></ul>
+<div class="chips"><span class="">未出现 <b>37</b> 格</span><span class="z">未出现-单样本 <b>0</b> 格</span><span class="z">未核 <b>0</b> 格</span><span class="">结构不适用 <b>1</b> 格</span></div>
+</article>
+<article class="tcard">
+<header><b>BG3</b><span class="hmeta"><i>有清单 <b>5</b> 型号</i><i>完整清单 <b>0</b> 型号</i><i>命中 <b>3</b> 件号</i></span></header>
+<div class="lhead"><span>件号 · 原名</span><span>自带型号数 / 有清单型号数</span></div>
+<ul><li><code>80761299</code><span class="nm">Low Power Simple Plug 5V UK 5221</span><span class="cnt">1<em>/5</em></span></li><li><code>80761300</code><span class="nm">Low Power Simple Plug 5V MN 5221</span><span class="cnt">3<em>/5</em></span></li><li><code>81634451</code><span class="nm">Main trimmer head</span><span class="cnt">1<em>/5</em></span></li></ul>
+<div class="chips"><span class="z">未出现 <b>0</b> 格</span><span class="z">未出现-单样本 <b>0</b> 格</span><span class="">未核 <b>44</b> 格</span><span class="z">结构不适用 <b>0</b> 格</span></div>
+</article>
+<article class="tcard">
+<header><b>BG5</b><span class="hmeta"><i>有清单 <b>6</b> 型号</i><i>完整清单 <b>2</b> 型号</i><i>命中 <b>4</b> 件号</i></span></header>
+<div class="lhead"><span>件号 · 原名</span><span>自带型号数 / 有清单型号数</span></div>
+<ul><li><code>80731623</code><span class="nm">Bodygrooming head, black</span><span class="cnt">3<em>/6</em></span></li><li><code>80761299</code><span class="nm">Low Power Simple Plug 5V UK 5221</span><span class="cnt">1<em>/6</em></span></li><li><code>80761300</code><span class="nm">Low Power Simple Plug 5V MN 5221</span><span class="cnt">2<em>/6</em></span></li><li><code>81719643</code><span class="nm">Smart Plug, NA/JP, black, 5217</span><span class="cnt">1<em>/6</em></span></li></ul>
+<div class="chips"><span class="">未出现 <b>43</b> 格</span><span class="z">未出现-单样本 <b>0</b> 格</span><span class="z">未核 <b>0</b> 格</span><span class="z">结构不适用 <b>0</b> 格</span></div>
+</article>
+<article class="tcard">
+<header><b>BG7</b><span class="hmeta"><i>有清单 <b>2</b> 型号</i><i>完整清单 <b>1</b> 型号</i><i>命中 <b>3</b> 件号</i></span></header>
+<div class="lhead"><span>件号 · 原名</span><span>自带型号数 / 有清单型号数</span></div>
+<ul><li><code>80761299</code><span class="nm">Low Power Simple Plug 5V UK 5221</span><span class="cnt">1<em>/2</em></span></li><li><code>80761300</code><span class="nm">Low Power Simple Plug 5V MN 5221</span><span class="cnt">1<em>/2</em></span></li><li><code>80817892</code><span class="nm">Bathroom Hanger (mid grey, light grey)</span><span class="cnt">1<em>/2</em></span></li></ul>
+<div class="chips"><span class="z">未出现 <b>0</b> 格</span><span class="">未出现-单样本 <b>44</b> 格</span><span class="z">未核 <b>0</b> 格</span><span class="z">结构不适用 <b>0</b> 格</span></div>
+</article></div>
+<p class="note">格内数字＝该档完整清单中列明此件号的型号数；比例＝自带型号数 ÷ 该档有清单型号数。列头「完整 N」的 N 是该档的完整清单型号数。<b>359 个未出现中已含 8 格结构不适用</b>（BT3／BT5／BT7／BT9／AIO3／AIO5／AIO7／AIO9 的挂架 80817892），所以图上「未出现」画 351 格、斜线单列 8 格。</p>
+<span class="src">来源 v1_36/tier_matrix.csv · 口径 v1</span>
+</div>
+</details>
+</section>
+
+<section id="s4">
+<div class="sec-head"><span class="sec-num">04</span><h2>刀头十档为「有」，<br class="mbr">充电底座只有三档</h2></div>
+<p class="lead">刀头在 10 档、梳齿与导向梳在 8 档判为「有」，充电底座只有 3 档判为「有」。「未核」集中在 BG3（无完整清单）与 BG9（母表无型号）；挂架在 BT／AIO 八档为「无」，是结构不适用而非缺失。</p>
+
+<div class="tbl-wrap ct-wrap">
+<table class="ct">
+<thead><tr><th class="th-t">档位</th><th class='cc'>梳齿与导向梳</th><th class='cc'>修剪与剃刮刀头</th><th class='cc'>外接电源</th><th class='cc'>充电底座</th><th class='cc'>挂架</th><th class="cc">已见类别数</th></tr></thead>
+<tbody><tr><th class="th-t">BT3</th><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill n">无</span></td><td class="cc seen">2类</td></tr><tr><th class="th-t">BT5</th><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill n">无</span></td><td class="cc seen">3类</td></tr><tr><th class="th-t">BT7</th><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill n">无</span></td><td class="cc seen">3类</td></tr><tr><th class="th-t">BT9</th><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill n">无</span></td><td class="cc seen">4类</td></tr><tr><th class="th-t">AIO3</th><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill n">无</span></td><td class="cc seen">3类</td></tr><tr><th class="th-t">AIO5</th><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill n">无</span></td><td class="cc seen">4类</td></tr><tr><th class="th-t">AIO7</th><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill n">无</span></td><td class="cc seen">3类</td></tr><tr><th class="th-t">AIO9</th><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill n">无</span></td><td class="cc seen">2类</td></tr><tr><th class="th-t">BG3</th><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc seen">2类</td></tr><tr><th class="th-t">BG5</th><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc seen">2类</td></tr><tr><th class="th-t">BG7</th><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc"><span class="pill u">未核</span></td><td class="cc"><span class="pill y">有</span></td><td class="cc seen">2类</td></tr></tbody>
+</table>
+</div>
+<div class="ct-cards"><article class="ccard"><header><b>BT3</b><span>已见类别数 2类</span></header><ul><li><span>梳齿与导向梳</span><i class="y">有</i></li><li><span>修剪与剃刮刀头</span><i class="y">有</i></li><li><span>外接电源</span><i class="u">未核</i></li><li><span>充电底座</span><i class="u">未核</i></li><li><span>挂架</span><i class="n">无</i></li></ul></article><article class="ccard"><header><b>BT5</b><span>已见类别数 3类</span></header><ul><li><span>梳齿与导向梳</span><i class="y">有</i></li><li><span>修剪与剃刮刀头</span><i class="y">有</i></li><li><span>外接电源</span><i class="y">有</i></li><li><span>充电底座</span><i class="u">未核</i></li><li><span>挂架</span><i class="n">无</i></li></ul></article><article class="ccard"><header><b>BT7</b><span>已见类别数 3类</span></header><ul><li><span>梳齿与导向梳</span><i class="y">有</i></li><li><span>修剪与剃刮刀头</span><i class="y">有</i></li><li><span>外接电源</span><i class="u">未核</i></li><li><span>充电底座</span><i class="y">有</i></li><li><span>挂架</span><i class="n">无</i></li></ul></article><article class="ccard"><header><b>BT9</b><span>已见类别数 4类</span></header><ul><li><span>梳齿与导向梳</span><i class="y">有</i></li><li><span>修剪与剃刮刀头</span><i class="y">有</i></li><li><span>外接电源</span><i class="y">有</i></li><li><span>充电底座</span><i class="y">有</i></li><li><span>挂架</span><i class="n">无</i></li></ul></article><article class="ccard"><header><b>AIO3</b><span>已见类别数 3类</span></header><ul><li><span>梳齿与导向梳</span><i class="y">有</i></li><li><span>修剪与剃刮刀头</span><i class="y">有</i></li><li><span>外接电源</span><i class="y">有</i></li><li><span>充电底座</span><i class="u">未核</i></li><li><span>挂架</span><i class="n">无</i></li></ul></article><article class="ccard"><header><b>AIO5</b><span>已见类别数 4类</span></header><ul><li><span>梳齿与导向梳</span><i class="y">有</i></li><li><span>修剪与剃刮刀头</span><i class="y">有</i></li><li><span>外接电源</span><i class="y">有</i></li><li><span>充电底座</span><i class="y">有</i></li><li><span>挂架</span><i class="n">无</i></li></ul></article><article class="ccard"><header><b>AIO7</b><span>已见类别数 3类</span></header><ul><li><span>梳齿与导向梳</span><i class="y">有</i></li><li><span>修剪与剃刮刀头</span><i class="y">有</i></li><li><span>外接电源</span><i class="y">有</i></li><li><span>充电底座</span><i class="u">未核</i></li><li><span>挂架</span><i class="n">无</i></li></ul></article><article class="ccard"><header><b>AIO9</b><span>已见类别数 2类</span></header><ul><li><span>梳齿与导向梳</span><i class="y">有</i></li><li><span>修剪与剃刮刀头</span><i class="y">有</i></li><li><span>外接电源</span><i class="u">未核</i></li><li><span>充电底座</span><i class="u">未核</i></li><li><span>挂架</span><i class="n">无</i></li></ul></article><article class="ccard"><header><b>BG3</b><span>已见类别数 2类</span></header><ul><li><span>梳齿与导向梳</span><i class="u">未核</i></li><li><span>修剪与剃刮刀头</span><i class="y">有</i></li><li><span>外接电源</span><i class="y">有</i></li><li><span>充电底座</span><i class="u">未核</i></li><li><span>挂架</span><i class="u">未核</i></li></ul></article><article class="ccard"><header><b>BG5</b><span>已见类别数 2类</span></header><ul><li><span>梳齿与导向梳</span><i class="u">未核</i></li><li><span>修剪与剃刮刀头</span><i class="y">有</i></li><li><span>外接电源</span><i class="y">有</i></li><li><span>充电底座</span><i class="u">未核</i></li><li><span>挂架</span><i class="u">未核</i></li></ul></article><article class="ccard"><header><b>BG7</b><span>已见类别数 2类</span></header><ul><li><span>梳齿与导向梳</span><i class="u">未核</i></li><li><span>修剪与剃刮刀头</span><i class="u">未核</i></li><li><span>外接电源</span><i class="y">有</i></li><li><span>充电底座</span><i class="u">未核</i></li><li><span>挂架</span><i class="y">有</i></li></ul></article></div>
+<p class="note"><b>读法：</b>「有」指该档至少一款明确列该类；「无」来自结构不适用，或所有已取文字清单型号的完整枚举均缺该项；其余记「未核」。「已见类别数」是该档五类中判为「有」的个数。BG9 在母表无型号代码，未列入本表，其五行在源表均记「未核」。</p>
+<span class="src">来源 tier_class_answers.csv · 口径 v1</span>
+</section>
+
+<section id="s5">
+<div class="sec-head"><span class="sec-num">05</span><h2>三个比率共用<br class="mbr">一百四十四个型号的分母</h2></div>
+<p class="lead">有文字清单 66、可映射件号 58、完整清单 36，三者都以母表 144 个型号为分母，彼此不合并成百分比。类级证据是另一套计数，不能与前三个比率相加，单独写在下面。</p>
+<div class="ratios">
+<div class="ratio"><div class="big">66<span> 个型号</span></div><div class="lab">有文字清单</div><div class="des">分母为母表 144 个型号；任意站点有清单区块</div></div>
+<div class="ratio"><div class="big">58<span> 个型号</span></div><div class="lab">可映射件号</div><div class="des">分母为母表 144 个型号；条目能落到 47 个件号之一</div></div>
+<div class="ratio"><div class="big">36<span> 个型号</span></div><div class="lab">完整清单</div><div class="des">分母为母表 144 个型号；通过下面四条规则</div></div>
+<div class="ratio alt"><div class="big">9<span> 个型号</span></div><div class="lab">类级证据 · W3 电商（另算）</div><div class="des">其中 7 个至少一类有明确判断；另 2 个五类全为未核（清单过短）</div></div>
+</div>
+<p class="classline">类级证据：9 个型号有类级记录，其中 7 个至少一类有明确判断，另 2 个五类全为未核（清单过短）；与 66/58/36 不是同一口径，不可相加。</p>
+
+<div class="block">
+<h3>完整清单的四条冻结规则（原文）</h3>
+<ol><li>来源是箱内清单区块（witb / Lieferumfang / contenu / contenido）</li><li>条目 ≥3</li><li>含电源件（SmartPlug/Netzteil/适配器）或含主体机型条目</li><li>有宣称数时条目数 ≥ 宣称数；同型号跨站条数差 &lt;2</li></ol>
+</div>
+
+<div class="block">
+<h3>候选与卡点</h3>
+<p class="kv" style="margin-bottom:14px">候选 <b>220</b> 个型号×站点，通过 <b>46</b> 份，省略式 <b>174</b> 份。省略按首个不通过原因归类，四类相加正好 174 份：</p>
+<div class="gates">
+<div class="gate"><div class="g">152<span> 份</span></div><div class="gl">条目 &lt;3</div><div class="gd">来源条目不足</div></div>
+<div class="gate"><div class="g">13<span> 份</span></div><div class="gl">条目 &lt; 宣称</div><div class="gd">低于本站宣称数</div></div>
+<div class="gate"><div class="g">5<span> 份</span></div><div class="gl">跨站差 ≥2</div><div class="gd">低于同型号最高站点两条</div></div>
+<div class="gate"><div class="g">4<span> 份</span></div><div class="gl">无电源且无主体</div><div class="gd">既无电源件也无主机条目</div></div>
+</div>
+</div>
+
+<div class="block">
+<h3>复算与阈值</h3>
+<p class="kv" style="margin-bottom:12px">同一规则由两条独立实现复算，均得 <b>46</b> 份清单 / <b>36</b> 个型号 / <b>9</b> 档达标。</p>
+<p class="kv" style="margin-bottom:12px">基线 ≥80%；常见 ≥50%；有清单型号 n&lt;5 记「样本不足」；每档 ≥2 份完整清单才判「某类未出现」；单档最多 5 个完整型号，仅达判据下限。</p>
+<p class="kv">件号级冲突 22 条：双方来源均保留，冲突行计入有清单与可映射，冲突证据不计入确定自带的分子。</p>
+</div>
+<span class="src">来源 frozen_rule.json · v1_36/completeness.csv · class_level.csv · 回执.md · 口径 v1</span>
+</section>
+
+<section id="s6">
+<div class="sec-head"><span class="sec-num">06</span><h2>两次复算的差异来自件号过滤，<br class="mbr">不来自站点白名单</h2></div>
+<p class="lead">附录把两块记录收进折叠区、默认收起：口径变更的六个阶段，以及另一实现（49 个型号）的差异。要查的人点开，站点清单常驻在下面。</p>
+
+<details class="fold">
+<summary>口径变更记录 3 → 35 → 23 → 62 → 23 → 36（完整清单型号数）</summary>
+<div class="fbody">
+<table class="chg">
+<thead><tr><th class="cs">完整<br>型号数</th><th>审阅记录与复算说明</th></tr></thead>
+<tbody><tr><td class="stage">3</td><td>最初仅使用 W3 已带 completeness 标签的型号，漏算其他渠道与站点。</td></tr><tr><td class="stage">35</td><td>中间试算曾提示判据过严。缺该轮逐条输入留档，保留会审数。</td></tr><tr><td class="stage">23</td><td>中间跨站重算曾得到该参考数，统计范围与本版全站输入未对齐。</td></tr><tr><td class="stage">62</td><td>全站较宽规则曾得 62 个完整型号。会审曾怀疑空行被算作清单，上一版脚本实际过滤了空项；62 与本版的差异有明确的判据变更。</td></tr><tr><td class="stage">23</td><td>站点补齐后锁定三条件的参考数；该值与整表同口径复算结果不一致，参考值待结合原试算输入复核。</td></tr><tr><td class="stage">36</td><td>冻结 v1：主表整格去重、条目下限 3、电源件或主体条目、借用同型号唯一宣称；46 份清单 / 36 个型号 / 9 档达标，两条独立实现一致。</td></tr></tbody>
+</table>
+<span class="src">来源 coverage.md · 回执.md · 口径 v1</span>
+</div>
+</details>
+
+<details class="fold">
+<summary>另一实现：49 个型号的差异</summary>
+<div class="fbody">
+<div class="quote">
+<p>另一实现未做件号过滤，得 49 个型号；因本报告为件号级矩阵，采用经件号过滤的 36 个型号样本。扩展站行被剔除的原因是件号过滤，不是站点白名单。</p>
+<p>① 以完整 item_text 去重。② 同型号唯一套件宣称用于「无本站宣称」的站点。</p>
+<p class="l2" style="color:#6d7d8a">reconcile.csv 与 21 条判定变化可逐型号抽查；旧口径文件保留在取数/_合并/，完整清单与矩阵采用取数/_合并/v1_36/。</p>
+</div>
+<span class="src">来源 回执.md · reconcile.csv · v1_36/completeness.csv · 口径 v1</span>
+</div>
+</details>
+
+<h3 style="font-size:15px;margin:26px 0 8px;font-weight:600">站点清单（沿用来源原值，11 个）</h3>
+<div class="tbl-wrap">
+<table class="sites">
+<thead><tr><th class="hsite">站点</th><th class="hchn">通道</th><th>域名</th></tr></thead>
+<tbody><tr><td class="site">de</td><td class="chn">基线 · W1 官网手册 · W2 商城</td><td class="dom">www.braun.de · shop.braun.de</td></tr><tr><td class="site">uk</td><td class="chn">基线 · W1 官网手册 · W2 商城</td><td class="dom">uk.braun.com · www.braunshop.co.uk</td></tr><tr><td class="site">us</td><td class="chn">基线 · W1 官网手册</td><td class="dom">us.braun.com</td></tr><tr><td class="site">it</td><td class="chn">W1 官网手册（扩展站）</td><td class="dom">it.braun.com</td></tr><tr><td class="site">fr</td><td class="chn">W1 官网手册（扩展站）</td><td class="dom">fr.braun.com</td></tr><tr><td class="site">es</td><td class="chn">W1 官网手册（扩展站）</td><td class="dom">es.braun.com</td></tr><tr><td class="site">pl</td><td class="chn">W1 官网手册（扩展站）</td><td class="dom">www.braun.pl</td></tr><tr><td class="site">nl</td><td class="chn">W1 官网手册（扩展站）</td><td class="dom">braun.nl</td></tr><tr><td class="site">jp</td><td class="chn">补档（原厂手册）</td><td class="dom">braun-service.jp · www.braun.jp</td></tr><tr><td class="site">in</td><td class="chn">补档</td><td class="dom">in.braun.com</td></tr><tr><td class="site">Amazon US</td><td class="chn">W3 电商</td><td class="dom">www.amazon.com</td></tr></tbody>
+</table>
+</div>
+<p class="note">官网市场与商家站点分别保留；it、fr、es、pl、nl 五站已进入 W1 归档，箱内原文按 model_code＋site 入清单层，未映射件号的原文独立保留。Type 只按来源市场记录，不跨站套用件号。</p>
+<span class="src">来源 refs.csv · coverage.md · 口径 v1</span>
+</section>
+
+<footer class="pg">
+<b>档位配置阶梯 v1</b> · 口径 v1（frozen_rule.json）· 数据截止 <span style="white-space:nowrap">2026-12-08</span> · 非官方研究<br>
+单文件离线页面：CSS 与数据内联，无外链字体、无脚本、无外部请求。数字取自 <code>取数/_合并/</code> 下的 conclusions.md、frozen_rule.json、v1_36/tier_matrix.csv、v1_36/completeness.csv、tier_class_answers.csv、coverage.md、回执.md。
+</footer>
+
+</div>
+</body>
+</html>

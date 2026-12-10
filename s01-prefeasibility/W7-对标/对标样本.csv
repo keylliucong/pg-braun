@@ -1,0 +1,23 @@
+﻿机型,角色,形态,档位,指标值,外接体积_cm3,厚长比,来源URL,抓取日,数值等级,备注
+BT3500,现款锚点,BT 胡须修剪器,S3,长165×宽44×厚41mm；外接体积298cm³；厚长比0.248；重量113g；续航50min,298,0.248,https://www.braun.de/de-de/male-grooming/stylers-and-trimmers/beard-trimmer/beard-trimmer-bt3500,2026-12-09,官方公布（PDP technicalDetails）,同格 4–6 个变体尺寸完全一致，取任一；用它做分母
+未定,竞品锚点,BT 胡须修剪器,S3,,,,,2026-12-09,缺口,缺：Philips 3000 系胡须修剪器官方页未确认（多组 SKU 均落到空壳页），不猜型号
+BT5500,现款锚点,BT 胡须修剪器,S5,长156×宽42×厚45mm；外接体积295cm³；厚长比0.288；重量138g；续航120min,295,0.288,https://www.braun.de/de-de/male-grooming/stylers-and-trimmers/beard-trimmer/beard-trimmer-bt5500,2026-12-09,官方公布（PDP technicalDetails）,同格 4–6 个变体尺寸完全一致，取任一；用它做分母
+Philips BT5515/15,竞品锚点,BT 胡须修剪器,S5,官方页存在；机身尺寸/重量为前端渲染，未取到数值,,,https://www.philips.com/c-p/BT5515_15/,2026-12-09,未取到,见 W4 覆盖率.md 第五节：Philips/Panasonic/Wahl 官网均无可读静态规格表
+BT7520,现款锚点,BT 胡须修剪器,S7,长156×宽42×厚45mm；外接体积295cm³；厚长比0.288；重量144g；续航120min,295,0.288,https://www.braun.de/de-de/male-grooming/stylers-and-trimmers/beard-trimmer/beard-trimmer-bt7520,2026-12-09,官方公布（PDP technicalDetails）,同格 4–6 个变体尺寸完全一致，取任一；用它做分母
+未定,竞品锚点,BT 胡须修剪器,S7,,,,,2026-12-09,缺口,缺：Philips 7000 系胡须修剪器官方页未确认，不猜型号
+BT9520,现款锚点,BT 胡须修剪器,S9,长170×宽47×厚45mm；外接体积360cm³；厚长比0.265；重量175g；续航180min,360,0.265,https://www.braun.de/de-de/male-grooming/stylers-and-trimmers/beard-trimmer/beard-trimmer-bt9520,2026-12-09,官方公布（PDP technicalDetails）,同格 4–6 个变体尺寸完全一致，取任一；用它做分母
+Philips BT9810/15,竞品锚点,BT 胡须修剪器,S9,官方页存在；机身尺寸/重量为前端渲染，未取到数值,,,https://www.philips.com/c-p/BT9810_15/,2026-12-09,未取到,见 W4 覆盖率.md 第五节：Philips/Panasonic/Wahl 官网均无可读静态规格表
+AIO3500,现款锚点,AIO 一体机,S3,长165×宽42×厚41mm；外接体积284cm³；厚长比0.248；重量110g；续航50min,284,0.248,https://www.braun.de/de-de/male-grooming/stylers-and-trimmers/all-in-one-trimmers/all-in-one-series-3-aio3500,2026-12-09,官方公布（PDP technicalDetails）,同格 4–6 个变体尺寸完全一致，取任一；用它做分母
+Philips MG3710/15,竞品锚点,AIO 一体机,S3,官方页存在；机身尺寸/重量为前端渲染，未取到数值,,,https://www.philips.com/c-p/MG3710_15/,2026-12-09,未取到,见 W4 覆盖率.md 第五节：Philips/Panasonic/Wahl 官网均无可读静态规格表
+AIO5520,现款锚点,AIO 一体机,S5,长156×宽42×厚41mm；外接体积269cm³；厚长比0.263；重量132g；续航120min,269,0.263,https://www.braun.de/de-de/male-grooming/stylers-and-trimmers/all-in-one-trimmers/all-in-one-series-5-aio5520,2026-12-09,官方公布（PDP technicalDetails）,同格 4–6 个变体尺寸完全一致，取任一；用它做分母
+Philips MG5720/15,竞品锚点,AIO 一体机,S5,官方页存在；机身尺寸/重量为前端渲染，未取到数值,,,https://www.philips.com/c-p/MG5720_15/,2026-12-09,未取到,见 W4 覆盖率.md 第五节：Philips/Panasonic/Wahl 官网均无可读静态规格表
+AIO7540,现款锚点,AIO 一体机,S7,长156×宽42×厚41mm；外接体积269cm³；厚长比0.263；重量141g；续航120min,269,0.263,https://www.braun.de/de-de/male-grooming/stylers-and-trimmers/all-in-one-trimmers/all-in-one-series-7-aio7540,2026-12-09,官方公布（PDP technicalDetails）,同格 4–6 个变体尺寸完全一致，取任一；用它做分母
+Philips MG5730/15,竞品锚点,AIO 一体机,S7,官方页存在；机身尺寸/重量为前端渲染，未取到数值,,,https://www.philips.com/c-p/MG5730_15/,2026-12-09,未取到,见 W4 覆盖率.md 第五节：Philips/Panasonic/Wahl 官网均无可读静态规格表
+AIO9500,现款锚点,AIO 一体机,S9,长156×宽42×厚41mm；外接体积269cm³；厚长比0.263；重量141g；续航未公开min,269,0.263,https://www.braun.pl/pl-pl/male-grooming/stylers-and-trimmers/all-in-one-trimmer-9/all-in-one-series-9-aio9500,2026-12-09,官方公布（PDP technicalDetails）,同格 4–6 个变体尺寸完全一致，取任一；用它做分母
+未定,竞品锚点,AIO 一体机,S9,,,,,2026-12-09,缺口,缺：Philips 无对应 9 系一体机现售官方页（其顶配为 7000 系 MG7920/15，档位不对等），不硬凑
+BG3500,现款锚点,BG 身体除毛器,S3,长165×宽42×厚42mm；外接体积291cm³；厚长比0.255；重量137g；续航80min,291,0.255,https://www.braun.de/de-de/male-grooming/stylers-and-trimmers/body-groomer/body-groomer-bg3500,2026-12-09,官方公布（PDP technicalDetails）,同格 4–6 个变体尺寸完全一致，取任一；用它做分母
+Philips BG3010/15,竞品锚点,BG 身体除毛器,S3,官方页存在；机身尺寸/重量为前端渲染，未取到数值,,,https://www.philips.com/c-p/BG3010_15/,2026-12-09,未取到,见 W4 覆盖率.md 第五节：Philips/Panasonic/Wahl 官网均无可读静态规格表
+BG5550,现款锚点,BG 身体除毛器,S5,长156×宽42×厚41mm；外接体积269cm³；厚长比0.263；重量138g；续航100min,269,0.263,https://www.braun.de/de-de/male-grooming/stylers-and-trimmers/body-groomer/body-groomer-bg5550,2026-12-09,官方公布（PDP technicalDetails）,同格 4–6 个变体尺寸完全一致，取任一；用它做分母
+Philips BG5020/15,竞品锚点,BG 身体除毛器,S5,官方页存在；机身尺寸/重量为前端渲染，未取到数值,,,https://www.philips.com/c-p/BG5020_15/,2026-12-09,未取到,见 W4 覆盖率.md 第五节：Philips/Panasonic/Wahl 官网均无可读静态规格表
+BG7550,现款锚点,BG 身体除毛器,S7,长143×宽36×厚41mm；外接体积211cm³；厚长比0.287；重量127g；续航100min,211,0.287,https://www.braun.de/de-de/male-grooming/stylers-and-trimmers/body-groomer/body-groomer-bg7550,2026-12-09,官方公布（PDP technicalDetails）,同格 4–6 个变体尺寸完全一致，取任一；用它做分母
+Philips BG7025/15,竞品锚点,BG 身体除毛器,S7,官方页存在；机身尺寸/重量为前端渲染，未取到数值,,,https://www.philips.com/c-p/BG7025_15/,2026-12-09,未取到,见 W4 覆盖率.md 第五节：Philips/Panasonic/Wahl 官网均无可读静态规格表

@@ -1,0 +1,46 @@
+﻿model_code,badge,site,category,该类有无,证据层,channel,evidence_text,ref_ids,conflict,completeness
+AIO3470,AIO3,Amazon US,修剪与剃刮刀头,未核,类级（只见文字）,W3 电商,"Battery, Charger, Cleaning Brush",W3-021-L1,,省略式
+AIO3470,AIO3,Amazon US,充电底座,未核,类级（只见文字）,W3 电商,"Battery, Charger, Cleaning Brush",W3-021-L1,,省略式
+AIO3470,AIO3,Amazon US,外接电源,有,类级（只见文字）,W3 电商,Charger,W3-021-L1,,省略式
+AIO3470,AIO3,Amazon US,挂架,未核,类级（只见文字）,W3 电商,"Battery, Charger, Cleaning Brush",W3-021-L1,,省略式
+AIO3470,AIO3,Amazon US,梳齿与导向梳,未核,类级（只见文字）,W3 电商,"Battery, Charger, Cleaning Brush",W3-021-L1,,省略式
+AIO3540,AIO3,Amazon US,修剪与剃刮刀头,无,类级（只见文字）,W3 电商,"All-in-One trimmer Series 3 x 1, Cleaning brush x 1, Detail Comb x 1, Draw String Pouch x 1, Fixed combs with 1 mm & 2 mm x 1, Sensitive comb (Skin) x 1, Sliding Beard Comb 3-11 mm x 1, Sliding Hair Comb 13-21 mm x 1, SmartPlug x 1",W3-025-L1,,完整枚举
+AIO3540,AIO3,Amazon US,充电底座,无,类级（只见文字）,W3 电商,"All-in-One trimmer Series 3 x 1, Cleaning brush x 1, Detail Comb x 1, Draw String Pouch x 1, Fixed combs with 1 mm & 2 mm x 1, Sensitive comb (Skin) x 1, Sliding Beard Comb 3-11 mm x 1, Sliding Hair Comb 13-21 mm x 1, SmartPlug x 1",W3-025-L1,,完整枚举
+AIO3540,AIO3,Amazon US,外接电源,有,类级（只见文字）,W3 电商,SmartPlug x 1,W3-025-L1,,完整枚举
+AIO3540,AIO3,Amazon US,挂架,无,类级（只见文字）,W3 电商,"All-in-One trimmer Series 3 x 1, Cleaning brush x 1, Detail Comb x 1, Draw String Pouch x 1, Fixed combs with 1 mm & 2 mm x 1, Sensitive comb (Skin) x 1, Sliding Beard Comb 3-11 mm x 1, Sliding Hair Comb 13-21 mm x 1, SmartPlug x 1",W3-025-L1,,完整枚举
+AIO3540,AIO3,Amazon US,梳齿与导向梳,有,类级（只见文字）,W3 电商,Detail Comb x 1,W3-025-L1,,完整枚举
+AIO3545,AIO3,Amazon US,修剪与剃刮刀头,未核,类级（只见文字）,W3 电商,"Attachments, cleaning brush, pouch",W3-027-L1,,省略式
+AIO3545,AIO3,Amazon US,充电底座,未核,类级（只见文字）,W3 电商,"Attachments, cleaning brush, pouch",W3-027-L1,,省略式
+AIO3545,AIO3,Amazon US,外接电源,未核,类级（只见文字）,W3 电商,"Attachments, cleaning brush, pouch",W3-027-L1,,省略式
+AIO3545,AIO3,Amazon US,挂架,未核,类级（只见文字）,W3 电商,"Attachments, cleaning brush, pouch",W3-027-L1,,省略式
+AIO3545,AIO3,Amazon US,梳齿与导向梳,未核,类级（只见文字）,W3 电商,"Attachments, cleaning brush, pouch",W3-027-L1,,省略式
+AIO3565,AIO3,Amazon US,修剪与剃刮刀头,未核,类级（只见文字）,W3 电商,"1 trimmer, 7 combs, 2 attachments, 1 cleaning brush, 1 bag",W3-032-L1,,省略式
+AIO3565,AIO3,Amazon US,充电底座,未核,类级（只见文字）,W3 电商,"1 trimmer, 7 combs, 2 attachments, 1 cleaning brush, 1 bag",W3-032-L1,,省略式
+AIO3565,AIO3,Amazon US,外接电源,未核,类级（只见文字）,W3 电商,"1 trimmer, 7 combs, 2 attachments, 1 cleaning brush, 1 bag",W3-032-L1,,省略式
+AIO3565,AIO3,Amazon US,挂架,未核,类级（只见文字）,W3 电商,"1 trimmer, 7 combs, 2 attachments, 1 cleaning brush, 1 bag",W3-032-L1,,省略式
+AIO3565,AIO3,Amazon US,梳齿与导向梳,有,类级（只见文字）,W3 电商,7 combs,W3-032-L1,,省略式
+AIO5540,AIO5,Amazon US,修剪与剃刮刀头,未核,类级（只见文字）,W3 电商,"1 x cleaning brush, 1 x protective case, 7 Combs, Men's beard trimmer",W3-034-L1,,省略式
+AIO5540,AIO5,Amazon US,充电底座,未核,类级（只见文字）,W3 电商,"1 x cleaning brush, 1 x protective case, 7 Combs, Men's beard trimmer",W3-034-L1,,省略式
+AIO5540,AIO5,Amazon US,外接电源,未核,类级（只见文字）,W3 电商,"1 x cleaning brush, 1 x protective case, 7 Combs, Men's beard trimmer",W3-034-L1,,省略式
+AIO5540,AIO5,Amazon US,挂架,未核,类级（只见文字）,W3 电商,"1 x cleaning brush, 1 x protective case, 7 Combs, Men's beard trimmer",W3-034-L1,,省略式
+AIO5540,AIO5,Amazon US,梳齿与导向梳,有,类级（只见文字）,W3 电商,7 Combs,W3-034-L1,,省略式
+AIO5545,AIO5,Amazon US,修剪与剃刮刀头,未核,类级（只见文字）,W3 电商,1 SkinGuard trimmer,W3-031-L1,,省略式
+AIO5545,AIO5,Amazon US,充电底座,未核,类级（只见文字）,W3 电商,"1 trimmer, 6 comb attachments, 1 SkinGuard trimmer, 1 cleaning brush, 1 bag",W3-031-L1,,省略式
+AIO5545,AIO5,Amazon US,外接电源,未核,类级（只见文字）,W3 电商,"1 trimmer, 6 comb attachments, 1 SkinGuard trimmer, 1 cleaning brush, 1 bag",W3-031-L1,,省略式
+AIO5545,AIO5,Amazon US,挂架,未核,类级（只见文字）,W3 电商,"1 trimmer, 6 comb attachments, 1 SkinGuard trimmer, 1 cleaning brush, 1 bag",W3-031-L1,,省略式
+AIO5545,AIO5,Amazon US,梳齿与导向梳,有,类级（只见文字）,W3 电商,6 comb attachments,W3-031-L1,,省略式
+AIO5565,AIO5,Amazon US,修剪与剃刮刀头,未核,类级（只见文字）,W3 电商,"1 x trimmer, 8 x attachment combs, 2 x accessories, 1 x charging station, 1 x cleaning brush, 1 x case",W3-030-L1,,省略式
+AIO5565,AIO5,Amazon US,充电底座,有,类级（只见文字）,W3 电商,1 x charging station,W3-030-L1,,省略式
+AIO5565,AIO5,Amazon US,外接电源,未核,类级（只见文字）,W3 电商,"1 x trimmer, 8 x attachment combs, 2 x accessories, 1 x charging station, 1 x cleaning brush, 1 x case",W3-030-L1,,省略式
+AIO5565,AIO5,Amazon US,挂架,未核,类级（只见文字）,W3 电商,"1 x trimmer, 8 x attachment combs, 2 x accessories, 1 x charging station, 1 x cleaning brush, 1 x case",W3-030-L1,,省略式
+AIO5565,AIO5,Amazon US,梳齿与导向梳,有,类级（只见文字）,W3 电商,8 x attachment combs,W3-030-L1,,省略式
+AIO7535,AIO7,Amazon US,修剪与剃刮刀头,未核,类级（只见文字）,W3 电商,"Braun All-in-One Series 7 PRO Trimmer, Gillette ProGlide Razor",W3-020-L1,,省略式
+AIO7535,AIO7,Amazon US,充电底座,未核,类级（只见文字）,W3 电商,"Braun All-in-One Series 7 PRO Trimmer, Gillette ProGlide Razor",W3-020-L1,,省略式
+AIO7535,AIO7,Amazon US,外接电源,未核,类级（只见文字）,W3 电商,"Braun All-in-One Series 7 PRO Trimmer, Gillette ProGlide Razor",W3-020-L1,,省略式
+AIO7535,AIO7,Amazon US,挂架,未核,类级（只见文字）,W3 电商,"Braun All-in-One Series 7 PRO Trimmer, Gillette ProGlide Razor",W3-020-L1,,省略式
+AIO7535,AIO7,Amazon US,梳齿与导向梳,未核,类级（只见文字）,W3 电商,"Braun All-in-One Series 7 PRO Trimmer, Gillette ProGlide Razor",W3-020-L1,,省略式
+BT9520,BT9,Amazon US,修剪与剃刮刀头,有,类级（只见文字）,W3 电商,2 x Head,W3-018-L1,,省略式
+BT9520,BT9,Amazon US,充电底座,未核,类级（只见文字）,W3 电商,"1 x Beard Trimmer, 2 x Combs, 2 x Head, 1 x Beard Stencil, 1 x Travel Case, 1 x Cleaning Brush",W3-018-L1,,省略式
+BT9520,BT9,Amazon US,外接电源,未核,类级（只见文字）,W3 电商,"1 x Beard Trimmer, 2 x Combs, 2 x Head, 1 x Beard Stencil, 1 x Travel Case, 1 x Cleaning Brush",W3-018-L1,,省略式
+BT9520,BT9,Amazon US,挂架,未核,类级（只见文字）,W3 电商,"1 x Beard Trimmer, 2 x Combs, 2 x Head, 1 x Beard Stencil, 1 x Travel Case, 1 x Cleaning Brush",W3-018-L1,,省略式
+BT9520,BT9,Amazon US,梳齿与导向梳,有,类级（只见文字）,W3 电商,2 x Combs,W3-018-L1,,省略式

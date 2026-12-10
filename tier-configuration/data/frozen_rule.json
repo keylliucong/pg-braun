@@ -1,0 +1,152 @@
+{
+  "version": "v1",
+  "frozen_at": "2026-12-08",
+  "rule_conditions": [
+    "1. 来源是箱内清单区块（witb / Lieferumfang / contenu / contenido）",
+    "2. 条目 ≥3",
+    "3. 含电源件（SmartPlug/Netzteil/适配器）或含主体机型条目",
+    "4. 有宣称数时条目数 ≥ 宣称数；同型号跨站条数差 <2"
+  ],
+  "thresholds": {
+    "completeness_min_items": 3,
+    "tier_min_models_with_list": 5,
+    "tier_min_complete_models": 2,
+    "baseline_pct": 80,
+    "common_pct": 50
+  },
+  "results": {
+    "complete_models": 36,
+    "complete_pairs": 46,
+    "tiers_with_ge2_complete": [
+      "AIO3",
+      "AIO5",
+      "AIO7",
+      "AIO9",
+      "BG5",
+      "BT3",
+      "BT5",
+      "BT7",
+      "BT9"
+    ],
+    "max_complete_in_a_tier": 5,
+    "per_tier_complete": {
+      "AIO3": 4,
+      "AIO5": 3,
+      "AIO7": 5,
+      "AIO9": 3,
+      "BG3": 0,
+      "BG5": 2,
+      "BG7": 1,
+      "BT3": 4,
+      "BT5": 4,
+      "BT7": 5,
+      "BT9": 5
+    },
+    "per_tier_models_with_list": {
+      "AIO3": 6,
+      "AIO5": 6,
+      "AIO7": 8,
+      "AIO9": 10,
+      "BG3": 5,
+      "BG5": 6,
+      "BG7": 2,
+      "BT3": 5,
+      "BT5": 5,
+      "BT7": 5,
+      "BT9": 8
+    },
+    "per_tier_discussion": {
+      "tiers": {
+        "AIO3": [
+          4,
+          [
+            "刀头"
+          ]
+        ],
+        "AIO5": [
+          4,
+          [
+            "刀头",
+            "电源"
+          ]
+        ],
+        "AIO7": [
+          7,
+          [
+            "电源",
+            "底座"
+          ]
+        ],
+        "AIO9": [
+          3,
+          [
+            "电源",
+            "底座"
+          ]
+        ],
+        "BG5": [
+          4,
+          []
+        ],
+        "BG7": [
+          1,
+          []
+        ],
+        "BT3": [
+          6,
+          [
+            "刀头"
+          ]
+        ],
+        "BT5": [
+          5,
+          [
+            "刀头",
+            "电源",
+            "底座"
+          ]
+        ],
+        "BT7": [
+          6,
+          [
+            "梳齿",
+            "刀头",
+            "电源",
+            "底座"
+          ]
+        ],
+        "BT9": [
+          6,
+          [
+            "电源",
+            "底座"
+          ]
+        ]
+      }
+    },
+    "omitted_by_rule": {
+      "条目<3": 152,
+      "跨站差>=2": 5,
+      "条目<宣称": 13,
+      "无电源且无主体": 4
+    }
+  },
+  "inputs": {
+    "in_box_master.csv": "7872854fcf35c0dc",
+    "suite_size.csv": "bbdc93090afa8937",
+    "completeness.csv": "432d9508c2922e74",
+    "tier_matrix.csv": "ea1d0d67f2c6f466"
+  },
+  "supplemental_sources": {
+    "note": "完整清单口径与 36/9/5 由本文件定义；下列数字按授权从派生文件读取，页上需标文件名。",
+    "files": {
+      "v1_36/tier_matrix.csv": "档位×件号三态、自带型号数、比例、空白类型、n_complete",
+      "v1_36/completeness.csv": "逐型号×站点的完整/省略判定与原因",
+      "coverage.md": "通道×档位覆盖、页面未写明、我们没读到、补证成本",
+      "suite_size.csv": "kit_claimed / kit_listed 双列与差异条数",
+      "variant_diff.csv": "国别/版本差异（配置件不同 / 版本或包装不同）",
+      "class_level.csv": "类级 有/无/未核 与 completeness",
+      "回执.md": "冲突条数 22 与另一实现 49 的留档说明"
+    }
+  }
+}
