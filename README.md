@@ -14,6 +14,7 @@
 | [`p0p1p2-response/`](p0p1p2-response/) | 客户提的 25 项结构问题怎么答 | 25 项逐条应答 + 数据切片 + 标准条款 |
 | [`cmf/`](cmf/) | 表面处理三档怎么做才省钱 | CMF 研究 + 22 台矩阵 + 46 型号官方 finish 口径 |
 | [`gallery/`](gallery/) | 配件与产品长什么样 | 47 件号配件图 / 107 型号产品图 / 14 平台图，文件名即标识 |
+| [`teardown/`](teardown/) | 第三方拆机视频能支持什么、不能支持什么 | 28 条视频证据清单 + 六专题边界节 + 10 条纠错登记（[Release](https://github.com/keylliucong/pg-braun/releases/tag/teardown-research-2026.12.11-detailed)） |
 
 ## 数据口径（三处不可混用）
 
